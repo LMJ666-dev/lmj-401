@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>语音识别 | 图书借阅管理系统</title>
+  <!--
+    姓名：【梁铭巨】 | 学号：【24002120401】 |
+    时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+    说明：语音识别页面，录音或上传音频后由七牛云 Qwen-Audio-3.0-ASR-Flash 转写为文字
+  -->
+  <link rel="stylesheet" href="css/wy_chat.css">
+  <link rel="stylesheet" href="css/wy_asr.css">
+</head>
+
+<body class="wy_chat_body">
+  <div class="wy_chat_orb wy_chat_orb--one"></div>
+  <div class="wy_chat_orb wy_chat_orb--two"></div>
+
+  <main class="wy_chat_shell">
+    <nav class="wy_chat_topbar">
+      <a class="wy_chat_back" href="index.html">← 返回首页</a>
+      <div class="wy_chat_topbar__right">
+        <span class="wy_chat_badge" id="wy_asr_model_badge">模型加载中</span>
+        <span class="wy_chat_user">
+          <span class="wy_chat_user__name">梁铭巨</span>
+          <span class="wy_chat_user__id">24002120401</span>
+        </span>
+      </div>
+    </nav>
+
+    <header class="wy_chat_head">
+      <h1 class="wy_chat_title">语音识别</h1>
+      <p class="wy_chat_subtitle">点击麦克风录音，或上传音频文件，自动转写为文字。</p>
+      <div class="wy_chat_meta">
+        <span class="wy_chat_meta__item">
+          <span class="wy_chat_meta__method">POST</span>
+          <a href="/api/asr/config" target="_blank" rel="noopener">/api/asr</a>
+        </span>
+        <span class="wy_chat_meta__item" id="wy_asr_key_state">服务状态检测中…</span>
+      </div>
+    </header>
+
+    <section class="wy_asr_card">
+      <div class="wy_asr_recorder">
+        <button class="wy_asr_mic" id="wy_asr_mic" type="button" aria-label="开始录音">
+          <span class="wy_asr_mic__icon" aria-hidden="true"></span>
+        </button>
+
+        <p class="wy_asr_timer" id="wy_asr_timer">00:00</p>
+        <p class="wy_asr_state" id="wy_asr_state">点击按钮开始录音，最长 60 秒</p>
+
+        <div class="wy_asr_wave" id="wy_asr_wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="wy_asr_divider"><span>或</span></div>
+
+        <label class="wy_asr_upload">
+          <input type="file" id="wy_asr_file" accept="audio/*" hidden>
+          <span class="wy_asr_upload__btn">选择音频文件</span>
+          <span class="wy_asr_upload__tip">支持 wav / mp3 / m4a / webm 等格式</span>
+        </label>
+      </div>
+
+      <div class="wy_asr_result">
+        <div class="wy_asr_result__head">
+          <h2>识别结果</h2>
+          <div class="wy_asr_result__actions">
+            <span class="wy_asr_count" id="wy_asr_count">0 字</span>
+            <button class="wy_asr_btn" id="wy_asr_copy" type="button" disabled>复制</button>
+            <button class="wy_asr_btn" id="wy_asr_clear" type="button">清空</button>
+          </div>
+        </div>
+        <textarea class="wy_asr_text" id="wy_asr_text" rows="9" placeholder="识别出的文字会显示在这里，可直接编辑"></textarea>
+      </div>
+    </section>
+
+    <footer class="wy_chat_footer">梁铭巨 · 24002120401 · 语音识别</footer>
+  </main>
+
+  <script src="js/wy_asr.js"></script>
+
+  <!-- 返回首页入口（悬浮） -->
+  <a id="lmj_homeLink" href="../24002120401-梁铭巨/index.html" style="position:fixed;right:14px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:20px;background:rgba(15,23,42,.85);backdrop-filter:blur(8px);color:#f5d78a;font-size:12px;text-decoration:none;border:1px solid rgba(245,215,138,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;">← 返回首页</a>
+</body>
+
+</html>

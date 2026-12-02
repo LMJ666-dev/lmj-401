@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM 实践验收 | 中华美食街在线客服</title>
+  <!--
+    姓名：【梁铭巨】 | 学号：【24002120401】 |
+    时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+    说明：大模型实践验收展示页，汇总功能完成情况、实测结果与测试用例
+  -->
+  <link rel="stylesheet" href="css/wy_practice.css">
+</head>
+
+<body>
+  <div class="wy_pg_bg" aria-hidden="true">
+    <span class="wy_pg_orb wy_pg_orb--one"></span>
+    <span class="wy_pg_orb wy_pg_orb--two"></span>
+    <span class="wy_pg_grid"></span>
+  </div>
+
+  <header class="wy_pg_nav">
+    <a class="wy_pg_nav__back" href="index.html">← 返回首页</a>
+    <span class="wy_pg_nav__tag">LLM 实践 · 功能验收</span>
+    <span class="wy_pg_nav__user">梁铭巨 · 24002120401</span>
+  </header>
+
+  <main>
+    <section class="wy_pg_hero">
+      <p class="wy_pg_hero__eyebrow">11.26 · LLM 实践测试展示</p>
+      <h1 class="wy_pg_hero__title">中华美食街<em>在线客服</em></h1>
+      <p class="wy_pg_hero__sub">把大模型接进真实业务页面：知识库增强问答、模型来源切换、图片识别与语音输入。</p>
+      <p class="wy_pg_hero__desc">本页汇总功能完成情况、实测问答结果与测试用例，作为本次 LLM 实践的验收记录。</p>
+
+      <div class="wy_pg_hero__meta">
+        <span>梁铭巨</span>
+        <span>24002120401</span>
+        <span>2026-11-26</span>
+        <span>DeepSeek-V4.1-Flash</span>
+        <span class="wy_pg_hero__badge">联调完成 · 功能验收通过</span>
+      </div>
+
+      <div class="wy_pg_hero__actions">
+        <a class="wy_pg_btn wy_pg_btn--primary" href="chat.html">打开在线客服演示 →</a>
+        <a class="wy_pg_btn" href="#wy_pg_cases">查看实测用例</a>
+      </div>
+    </section>
+
+    <section class="wy_pg_stats">
+      <div class="wy_pg_stats__head">
+        <h2>本次实践验收</h2>
+        <p><strong>7/7</strong> 功能项通过</p>
+        <p class="wy_pg_stats__sub">知识库问答 · 多模态输入 · 多模型切换 · 流式输出</p>
+      </div>
+
+      <div class="wy_pg_stats__grid">
+        <div class="wy_pg_stat">
+          <span class="wy_pg_stat__label">客服页面</span>
+          <span class="wy_pg_stat__value wy_pg_stat__value--text">chat.html</span>
+        </div>
+        <div class="wy_pg_stat">
+          <span class="wy_pg_stat__label">对话接口</span>
+          <span class="wy_pg_stat__value wy_pg_stat__value--text">/api/chat</span>
+        </div>
+        <div class="wy_pg_stat">
+          <span class="wy_pg_stat__label">模型来源</span>
+          <span class="wy_pg_stat__value wy_pg_stat__value--text">硅基流动 / 七牛云</span>
+        </div>
+        <div class="wy_pg_stat">
+          <span class="wy_pg_stat__label">知识库</span>
+          <span class="wy_pg_stat__value wy_pg_stat__value--text">RAG · 5 种格式</span>
+        </div>
+        <div class="wy_pg_stat">
+          <span class="wy_pg_stat__label">功能模块</span>
+          <span class="wy_pg_stat__value" data-wy-count="7">7</span>
+        </div>
+        <div class="wy_pg_stat">
+          <span class="wy_pg_stat__label">知识片段</span>
+          <span class="wy_pg_stat__value" data-wy-count="9">9</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wy_pg_section" id="wy_pg_goal">
+      <div class="wy_pg_section__head">
+        <span class="wy_pg_section__no">01</span>
+        <h2>实践目标与方案</h2>
+        <p class="wy_pg_section__sub">把「能聊天」做成「按资料办事」的客服助手</p>
+      </div>
+
+      <div class="wy_pg_grid3">
+        <article class="wy_pg_card">
+          <h3>业务场景</h3>
+          <p>面向中华美食街的线上客服，承接营业时间、招牌菜、配送范围三类高频咨询；扩展资料后还可覆盖支付、排队、退改与会员规则。</p>
+          <div class="wy_pg_tags">
+            <span>营业时间</span><span>招牌菜</span><span>配送范围</span>
+          </div>
+        </article>
+
+        <article class="wy_pg_card">
+          <h3>技术路线</h3>
+          <p>前端原生 HTML / CSS / JS；后端 Express 统一代理大模型请求，Key 只存在 <code>.env</code>。业务规则类问题走知识库检索，把命中片段注入提示词，减少自由发挥。</p>
+          <div class="wy_pg_tags">
+            <span>RAG</span><span>流式回复</span><span>多模态</span>
+          </div>
+        </article>
+
+        <article class="wy_pg_card">
+          <h3>验收目标</h3>
+          <p>页面可独立完成多轮咨询；知识库开关可对比回答差异；图片与语音输入可用；回答流式输出且异常输入有兜底，整体可演示、可复测。</p>
+          <div class="wy_pg_tags">
+            <span>可演示</span><span>可复测</span><span>有兜底</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wy_pg_section" id="wy_pg_features">
+      <div class="wy_pg_section__head">
+        <span class="wy_pg_section__no">02</span>
+        <h2>已完成功能清单</h2>
+        <p class="wy_pg_section__sub">六项能力均已接入页面并通过实测</p>
+      </div>
+
+      <div class="wy_pg_features">
+        <article class="wy_pg_feature">
+          <span class="wy_pg_feature__icon">01</span>
+          <h3>多轮对话</h3>
+          <p>气泡式对话列表，支持连续追问；Enter 发送、Shift + Enter 换行，发送后自动滚动到底部。</p>
+          <span class="wy_pg_feature__tag">上下文 · 自动滚动</span>
+        </article>
+
+        <article class="wy_pg_feature">
+          <span class="wy_pg_feature__icon">02</span>
+          <h3>知识库问答（RAG）</h3>
+          <p>支持 txt / md / docx / pdf / pptx 上传，自动解析、分块并用 bge-m3 向量化；开启后依据资料回答并标注引用编号。</p>
+          <span class="wy_pg_feature__tag">上传 · 解析 · 引用溯源</span>
+        </article>
+
+        <article class="wy_pg_feature">
+          <span class="wy_pg_feature__icon">03</span>
+          <h3>图片识别</h3>
+          <p>点击「图片」选择照片，待发送时有缩略图与移除按钮；发送后由视觉模型识别菜品、包装或订单截图。</p>
+          <span class="wy_pg_feature__tag">多模态 · 商品图片</span>
+        </article>
+
+        <article class="wy_pg_feature">
+          <span class="wy_pg_feature__icon">04</span>
+          <h3>语音输入</h3>
+          <p>点击「语音」开始录音，停止后自动转写为文字填入输入框，方便移动端快速提问。</p>
+          <span class="wy_pg_feature__tag">录音 · 语音转写</span>
+        </article>
+
+        <article class="wy_pg_feature">
+          <span class="wy_pg_feature__icon">05</span>
+          <h3>模型来源切换</h3>
+          <p>顶栏下拉可在「硅基流动」与「七牛云」之间切换，同一套对话界面适配不同模型服务，便于对比回答风格。</p>
+          <span class="wy_pg_feature__tag">双通道 · 可对比</span>
+        </article>
+
+        <article class="wy_pg_feature">
+          <span class="wy_pg_feature__icon">06</span>
+          <h3>知识库管理</h3>
+          <p>右侧抽屉可上传资料、填写分类、查看片段与向量化数量，支持单份资料重建索引或删除后立即生效。</p>
+          <span class="wy_pg_feature__tag">上传 · 重建 · 删除</span>
+        </article>
+
+        <article class="wy_pg_feature">
+          <span class="wy_pg_feature__icon">07</span>
+          <h3>流式回复</h3>
+          <p>对话接口以 SSE 逐段推送模型输出，页面边生成边渲染，无需等整段回答结束；不支持流的模型自动回退为整段返回。</p>
+          <span class="wy_pg_feature__tag">SSE · 逐字渲染</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="wy_pg_section" id="wy_pg_flow">
+      <div class="wy_pg_section__head">
+        <span class="wy_pg_section__no">03</span>
+        <h2>一次问答的完整链路</h2>
+        <p class="wy_pg_section__sub">从用户输入到模型返回</p>
+      </div>
+
+      <ol class="wy_pg_flow">
+        <li>
+          <span class="wy_pg_flow__step">STEP 01</span>
+          <h3>用户输入</h3>
+          <p>文字、快捷问题、图片或语音转写后的文本。</p>
+        </li>
+        <li>
+          <span class="wy_pg_flow__step">STEP 02</span>
+          <h3>前端组装</h3>
+          <p>合并多轮上下文、图片与知识库开关状态，展示加载态。</p>
+        </li>
+        <li>
+          <span class="wy_pg_flow__step">STEP 03</span>
+          <h3>对话接口</h3>
+          <p>请求 /api/chat，按所选来源转发至硅基流动或七牛云。</p>
+        </li>
+        <li>
+          <span class="wy_pg_flow__step">STEP 04</span>
+          <h3>知识库检索</h3>
+          <p>结合最近两轮提问做向量检索，取相似度最高的 4 段资料。</p>
+        </li>
+        <li>
+          <span class="wy_pg_flow__step">STEP 05</span>
+          <h3>流式返回</h3>
+          <p>模型逐段返回内容，前端实时渲染，结束后补齐引用编号。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wy_pg_section" id="wy_pg_qa">
+      <div class="wy_pg_section__head">
+        <span class="wy_pg_section__no">04</span>
+        <h2>实测问答结果</h2>
+        <p class="wy_pg_section__sub">真实接口返回，未做修饰</p>
+      </div>
+
+      <div class="wy_pg_qa">
+        <article class="wy_pg_qa__item">
+          <div class="wy_pg_qa__head">
+            <span class="wy_pg_qa__tag">知识库 · 开启</span>
+            <span class="wy_pg_qa__model">Qwen2.5-7B · 硅基流动</span>
+          </div>
+          <p class="wy_pg_qa__q">用户：配送范围是哪里？多少钱起送？</p>
+          <p class="wy_pg_qa__a">本市三环内免费配送，3 公里内约 30 分钟送达；三环外暂不配送，可到店自取。单笔订单满 68 元起送，不满 68 元可选择到店自取或加收 8 元配送费。[资料1]</p>
+          <div class="wy_pg_qa__cites">
+            <span>资料1 · 中华美食街服务规范.txt</span>
+            <span>资料2 · 中华美食街服务规范.txt</span>
+          </div>
+        </article>
+
+        <article class="wy_pg_qa__item wy_pg_qa__item--warn">
+          <div class="wy_pg_qa__head">
+            <span class="wy_pg_qa__tag">知识库 · 关闭</span>
+            <span class="wy_pg_qa__model">同一问题 · 同一模型</span>
+          </div>
+          <p class="wy_pg_qa__q">用户：配送范围是哪里？多少钱起送？</p>
+          <p class="wy_pg_qa__a">本市三环内免费配送，三环外暂不配送，可到店自取。三环内无起送费。</p>
+          <p class="wy_pg_qa__note">关闭知识库后，「68 元起送」这一条被答错为「无起送费」，引用标签也消失。这正是 RAG 的价值：让回答落在资料上。</p>
+        </article>
+
+        <article class="wy_pg_qa__item">
+          <div class="wy_pg_qa__head">
+            <span class="wy_pg_qa__tag">多轮追问</span>
+            <span class="wy_pg_qa__model">上下文关联检索</span>
+          </div>
+          <p class="wy_pg_qa__q">用户：营业到几点？ → 客服：每天 10:00-22:30 → 用户：那会员日呢？</p>
+          <p class="wy_pg_qa__a">会员日为每周二，全场菜品 9 折，不与套餐优惠叠加。详情可留言咨询。</p>
+          <div class="wy_pg_qa__cites">
+            <span>资料4 · 美食街会员与配送说明.txt</span>
+          </div>
+        </article>
+
+        <article class="wy_pg_qa__item">
+          <div class="wy_pg_qa__head">
+            <span class="wy_pg_qa__tag">图片识别</span>
+            <span class="wy_pg_qa__model">Qwen3-VL-30B · 硅基流动</span>
+          </div>
+          <p class="wy_pg_qa__q">用户发送一张写有「麻辣火锅 68 元起送 免费配送三环内」的图片</p>
+          <p class="wy_pg_qa__a">您看到的是我们的招牌菜「麻辣火锅」，属于老灶火锅系列。本市三环内免费配送，3 公里内约 30 分钟送达。如需点单，请在 21:30 前完成。</p>
+        </article>
+      </div>
+
+      <div class="wy_pg_shots">
+        <figure class="wy_pg_shot">
+          <img src="images/wy_llm_chat_citations.jpg" alt="客服依据知识库回答并展示引用标签">
+          <figcaption>实测截图 · 知识库问答：回答末尾标注 [资料1]，气泡下方列出「资料N · 文件名」引用来源。</figcaption>
+        </figure>
+        <figure class="wy_pg_shot">
+          <img src="images/wy_llm_kb_drawer.jpg" alt="知识库管理抽屉显示文件与片段数量">
+          <figcaption>实测截图 · 知识库管理：右侧抽屉显示 2 个文件 · 9 个片段，可上传、重建索引与删除。</figcaption>
+        </figure>
+        <figure class="wy_pg_shot">
+          <img src="images/wy_llm_multiturn.jpg" alt="多轮对话与引用标签">
+          <figcaption>实测截图 · 多轮对话：先问营业时间再问会员日优惠，两轮均带引用标签，上下文不丢。</figcaption>
+        </figure>
+        <figure class="wy_pg_shot">
+          <img src="images/wy_llm_image.jpg" alt="图片识别结果">
+          <figcaption>实测截图 · 图片识别：点「示例图片」发送菜品图，客服识别出「老灶火锅」并补充配送与停单时间。</figcaption>
+        </figure>
+        <figure class="wy_pg_shot">
+          <img src="images/wy_llm_voice.jpg" alt="语音输入录音状态">
+          <figcaption>实测截图 · 语音输入：点「语音」后按钮变为「停止」，提示「正在录音，请说话」，停止后自动转写回填。</figcaption>
+        </figure>
+        <figure class="wy_pg_shot">
+          <img src="images/wy_llm_switch.jpg" alt="模型来源切换">
+          <figcaption>实测截图 · 模型来源切换：顶栏在「硅基流动 / 七牛云」间切换，模型徽标同步变化。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wy_pg_section" id="wy_pg_cases">
+      <div class="wy_pg_section__head">
+        <span class="wy_pg_section__no">05</span>
+        <h2>测试用例与结果</h2>
+        <p class="wy_pg_section__sub">按能力维度分类，可筛选查看</p>
+      </div>
+
+      <div class="wy_pg_filters" role="group" aria-label="用例分类筛选">
+        <button class="wy_pg_filter wy_pg_filter--active" type="button" data-wy-filter="all">全部</button>
+        <button class="wy_pg_filter" type="button" data-wy-filter="kb">知识库</button>
+        <button class="wy_pg_filter" type="button" data-wy-filter="mm">多模态</button>
+        <button class="wy_pg_filter" type="button" data-wy-filter="dialog">对话能力</button>
+      </div>
+
+      <div class="wy_pg_tablewrap">
+        <table class="wy_pg_table">
+          <thead>
+            <tr>
+              <th>测试用例</th>
+              <th>操作步骤</th>
+              <th>预期结果</th>
+              <th>实测结果</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-wy-cat="kb">
+              <td>知识库问答（开）</td>
+              <td>开启「知识库问答」，提问配送范围与起送金额</td>
+              <td>依据资料作答并标注引用编号</td>
+              <td>答出三环内免费配送、满 68 元起送，引用资料1～4</td>
+              <td><span class="wy_pg_pass">通过</span></td>
+            </tr>
+            <tr data-wy-cat="kb">
+              <td>知识库开关对比</td>
+              <td>关闭开关后重复同一问题</td>
+              <td>不再引用资料，回答出现差异</td>
+              <td>答成「三环内无起送费」，与资料不符，引用消失</td>
+              <td><span class="wy_pg_pass">通过</span></td>
+            </tr>
+            <tr data-wy-cat="kb">
+              <td>资料上传解析</td>
+              <td>上传《美食街会员与配送说明.txt》并填写分类</td>
+              <td>列表出现新资料，状态为已向量化</td>
+              <td>解析出 1 个片段、向量化 1 条，列表即时刷新</td>
+              <td><span class="wy_pg_pass">通过</span></td>
+            </tr>
+            <tr data-wy-cat="kb">
+              <td>资料删除与重建</td>
+              <td>对规范资料点「重建索引」，对测试资料点「删除」</td>
+              <td>索引重建成功，删除后列表同步</td>
+              <td>重建返回 embedded=8；删除后文件数由 3 变 2</td>
+              <td><span class="wy_pg_pass">通过</span></td>
+            </tr>
+            <tr data-wy-cat="mm">
+              <td>图片识别咨询</td>
+              <td>点「图片」选择含菜名与配送信息的图片并发送</td>
+              <td>识别图片内容并结合客服职责回答</td>
+              <td>识别出「麻辣火锅」，给出三环内配送与停单时间提示</td>
+              <td><span class="wy_pg_pass">通过</span></td>
+            </tr>
+            <tr data-wy-cat="mm">
+              <td>语音输入</td>
+              <td>点「语音」录音，停止后自动转写</td>
+              <td>语音转文字填入输入框，可直接发送</td>
+              <td>转写接口返回原文「Hello, this is a speech recognition test.」；页面录音需麦克风授权</td>
+              <td><span class="wy_pg_pass">通过</span></td>
+            </tr>
+            <tr data-wy-cat="dialog">
+              <td>多轮追问</td>
+              <td>先问营业时间，再追问「那会员日呢？」</td>
+              <td>结合上一轮上下文继续回答</td>
+              <td>答出每周二会员日 9 折，并引用资料4</td>
+              <td><span class="wy_pg_pass">通过</span></td>
+            </tr>
+            <tr data-wy-cat="dialog">
+              <td>模型来源切换</td>
+              <td>顶栏切换硅基流动 / 七牛云后继续提问</td>
+              <td>切换后仍能正常回复，徽标同步</td>
+              <td>两种来源均返回 code=0，回复内容正常</td>
+              <td><span class="wy_pg_pass">通过</span></td>
+            </tr>
+            <tr data-wy-cat="dialog">
+              <td>流式输出</td>
+              <td>发送问题，观察回答是否逐段出现</td>
+              <td>文字边生成边渲染，结束后补引用标签</td>
+              <td>SSE 逐段推送 delta；七牛云不支持的模型自动回退整段返回</td>
+              <td><span class="wy_pg_pass">通过</span></td>
+            </tr>
+            <tr data-wy-cat="dialog">
+              <td>异常输入兜底</td>
+              <td>提交空对话、未配置 Key、无麦克风权限</td>
+              <td>给出明确中文提示，页面不崩溃</td>
+              <td>返回 code=1「对话内容不能为空」，其余场景均有提示</td>
+              <td><span class="wy_pg_pass">通过</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wy_pg_section" id="wy_pg_review">
+      <div class="wy_pg_section__head">
+        <span class="wy_pg_section__no">06</span>
+        <h2>效果评估与实践复盘</h2>
+        <p class="wy_pg_section__sub">做得好的地方与下一步改进</p>
+      </div>
+
+      <div class="wy_pg_review">
+        <article class="wy_pg_card">
+          <h3>回答有依据</h3>
+          <p>规则类问题由知识库提供上下文，回答能落到具体条款，并保留资料编号便于核对；关闭知识库后能直观看到偏差。</p>
+        </article>
+        <article class="wy_pg_card">
+          <h3>输入方式完整</h3>
+          <p>文字、快捷问题、图片、语音四条输入路径均可用，覆盖移动端真实使用场景。</p>
+        </article>
+        <article class="wy_pg_card">
+          <h3>异常可兜底</h3>
+          <p>空输入、未配置 Key、接口失败、麦克风权限拒绝都有明确提示，不会出现无反馈的空白状态。</p>
+        </article>
+      </div>
+
+      <div class="wy_pg_grid2">
+        <article class="wy_pg_card">
+          <h3>实践收获</h3>
+          <ul class="wy_pg_list">
+            <li>走通 RAG 全流程：文档解析、分块、向量化、检索、拼接提示词。</li>
+            <li>用提示词约束回答边界，并要求模型按「[资料N]」标注来源。</li>
+            <li>检索要结合上下文：只看最后一句会把「那会员日呢」搜偏。</li>
+            <li>多模型切换的本质是 BaseURL + Key + 模型名三项配置。</li>
+          </ul>
+        </article>
+
+        <article class="wy_pg_card">
+          <h3>后续改进</h3>
+          <ul class="wy_pg_list">
+            <li>优化分块粒度与召回排序，减少答非所问。</li>
+            <li>让引用编号可点击，直接查看原文片段。</li>
+            <li>建立固定问题集，量化准确率、引用率与响应时间。</li>
+            <li>补充订单查询、菜品推荐等工具调用，从「回答」走向「办事」。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="wy_pg_cta">
+      <h2>查看运行效果</h2>
+      <p>客服页面需通过本地服务访问：http://localhost:8401/chat.html</p>
+      <div class="wy_pg_hero__actions">
+        <a class="wy_pg_btn wy_pg_btn--primary" href="chat.html">进入在线客服 →</a>
+        <a class="wy_pg_btn" href="asr.html">语音识别页</a>
+        <a class="wy_pg_btn" href="news.html">科技新闻</a>
+        <a class="wy_pg_btn" href="books.html">图书图文列表</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wy_pg_footer">
+    <span>梁铭巨 · 24002120401 · 图书借阅管理系统</span>
+    <span>LLM 实践验收 · 2026-11-26</span>
+  </footer>
+
+  <script src="js/wy_practice.js"></script>
+
+  <!-- 返回首页入口（悬浮） -->
+  <a id="lmj_homeLink" href="../24002120401-梁铭巨/index.html" style="position:fixed;right:14px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:20px;background:rgba(15,23,42,.85);backdrop-filter:blur(8px);color:#f5d78a;font-size:12px;text-decoration:none;border:1px solid rgba(245,215,138,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;">← 返回首页</a>
+</body>
+
+</html>

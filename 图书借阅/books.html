@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图书图文列表 | 图书借阅管理系统</title>
+  <!--
+    姓名：【梁铭巨】 | 学号：【24002120401】 |
+    时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+    说明：图书图文列表页，展示后端接口地址与数据库中的图书图文数据
+  -->
+  <link rel="stylesheet" href="css/wy_books.css">
+</head>
+
+<body class="wy_books_body">
+  <div class="wy_books_orb wy_books_orb--one"></div>
+  <div class="wy_books_orb wy_books_orb--two"></div>
+
+  <main class="wy_books_shell">
+    <nav class="wy_books_topbar">
+      <a class="wy_books_back" href="index.html">← 返回首页</a>
+      <div class="wy_books_topbar__right">
+        <span class="wy_books_badge">数据来源：MySQL · wy_book</span>
+        <span class="wy_books_user">
+          <span class="wy_books_user__name">梁铭巨</span>
+          <span class="wy_books_user__id">24002120401</span>
+        </span>
+      </div>
+    </nav>
+
+    <header class="wy_books_head">
+      <h1 class="wy_books_title">图书图文列表</h1>
+      <p class="wy_books_subtitle">封面与文字信息均由后端接口从数据库表中读取并返回。</p>
+    </header>
+
+    <!-- 接口信息 -->
+    <section class="wy_books_api">
+      <div class="wy_books_api__row">
+        <span class="wy_books_api__method">GET</span>
+        <a class="wy_books_api__link" id="wy_books_api_link" href="/api/books" target="_blank"
+          rel="noopener">/api/books</a>
+      </div>
+      <p class="wy_books_api__desc">后端接口地址，点击可在新窗口查看原始 JSON 数据。</p>
+    </section>
+
+    <!-- 工具条 -->
+    <div class="wy_books_toolbar">
+      <span class="wy_books_count" id="wy_books_count">共 0 本图书</span>
+      <button class="wy_books_refresh" id="wy_books_refresh" type="button">刷新数据</button>
+    </div>
+
+    <!-- 图文列表 -->
+    <section class="wy_books_grid" id="wy_books_list" aria-live="polite"></section>
+
+    <footer class="wy_books_footer">梁铭巨 · 24002120401 · 图书借阅管理系统</footer>
+  </main>
+
+  <script src="js/wy_books.js"></script>
+
+  <!-- 返回首页入口（悬浮） -->
+  <a id="lmj_homeLink" href="../24002120401-梁铭巨/index.html" style="position:fixed;right:14px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:20px;background:rgba(15,23,42,.85);backdrop-filter:blur(8px);color:#f5d78a;font-size:12px;text-decoration:none;border:1px solid rgba(245,215,138,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;">← 返回首页</a>
+</body>
+
+</html>

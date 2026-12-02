@@ -1,0 +1,373 @@
+/*
+ * 姓名：【梁铭巨】 | 学号：【24002120401】 |
+ * 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：数据库连接测试页样式
+ */
+
+:root {
+  --wy_bg_deep: #070b16;
+  --wy_gold: #d8b06a;
+  --wy_text: #eef2f8;
+  --wy_text_weak: #94a0b8;
+  --wy_line: rgba(255, 255, 255, 0.09);
+  --wy_glass: rgba(255, 255, 255, 0.045);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.wy_db_body {
+  min-height: 100vh;
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  color: var(--wy_text);
+  background:
+    radial-gradient(circle at 18% 0%, #16233d 0%, transparent 55%),
+    radial-gradient(circle at 88% 20%, #1c1a2e 0%, transparent 50%),
+    linear-gradient(160deg, #0d1526 0%, var(--wy_bg_deep) 60%, #04060d 100%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 背景光斑 */
+.wy_db_orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wy_db_orb--one {
+  width: 380px;
+  height: 380px;
+  top: -120px;
+  left: -90px;
+  background: rgba(216, 176, 106, 0.2);
+  animation: wy_db_drift 16s ease-in-out infinite alternate;
+}
+
+.wy_db_orb--two {
+  width: 460px;
+  height: 460px;
+  right: -140px;
+  bottom: -160px;
+  background: rgba(72, 118, 210, 0.22);
+  animation: wy_db_drift 20s ease-in-out infinite alternate-reverse;
+}
+
+.wy_db_shell {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 92vw);
+  margin: 0 auto;
+  padding: 56px 0 60px;
+}
+
+/* 顶部栏 */
+.wy_db_topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 54px;
+}
+
+.wy_db_back {
+  font-size: 14px;
+  color: var(--wy_text_weak);
+  text-decoration: none;
+  padding: 9px 16px;
+  border: 1px solid var(--wy_line);
+  border-radius: 999px;
+  background: var(--wy_glass);
+  transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.wy_db_back:hover {
+  color: var(--wy_gold);
+  border-color: rgba(216, 176, 106, 0.5);
+  transform: translateX(-3px);
+}
+
+.wy_db_badge {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--wy_gold);
+  padding: 8px 14px;
+  border: 1px solid rgba(216, 176, 106, 0.35);
+  border-radius: 999px;
+  background: rgba(216, 176, 106, 0.12);
+}
+
+/* 标题 */
+.wy_db_head {
+  margin-bottom: 34px;
+  animation: wy_db_fade_up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wy_db_title {
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  background: linear-gradient(100deg, #ffffff 10%, #ffe9c2 45%, var(--wy_gold) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wy_db_subtitle {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--wy_text_weak);
+}
+
+/* 表单卡片 */
+.wy_db_card {
+  padding: 34px 32px;
+  background: var(--wy_glass);
+  border: 1px solid var(--wy_line);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+  animation: wy_db_fade_up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.wy_db_form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.wy_db_field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.wy_db_label {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--wy_text_weak);
+}
+
+.wy_db_input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 15px;
+  color: var(--wy_text);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--wy_line);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.wy_db_input::placeholder {
+  color: #5f6b82;
+}
+
+.wy_db_input:focus {
+  border-color: rgba(216, 176, 106, 0.65);
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 4px rgba(216, 176, 106, 0.12);
+}
+
+.wy_db_host {
+  font-size: 13px;
+  color: var(--wy_text_weak);
+}
+
+.wy_db_host span {
+  color: var(--wy_gold);
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.wy_db_submit {
+  margin-top: 6px;
+  padding: 15px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #1a1408;
+  background: linear-gradient(120deg, #f0d094, var(--wy_gold));
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.wy_db_submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(216, 176, 106, 0.28);
+}
+
+.wy_db_submit:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+.wy_db_submit:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.6);
+  transform: none;
+  box-shadow: none;
+}
+
+/* 结果提示 */
+.wy_db_result {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  animation: wy_db_pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wy_db_result--ok {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.35);
+}
+
+.wy_db_result--error {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.wy_db_result--loading {
+  background: rgba(216, 176, 106, 0.09);
+  border-color: rgba(216, 176, 106, 0.3);
+}
+
+.wy_db_result__icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 22px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.wy_db_result--ok .wy_db_result__icon {
+  color: #06240f;
+  background: #4ade80;
+}
+
+.wy_db_result--error .wy_db_result__icon {
+  color: #2b0606;
+  background: #f87171;
+}
+
+.wy_db_result--loading .wy_db_result__icon {
+  color: #241b06;
+  background: var(--wy_gold);
+  animation: wy_db_blink 1s ease-in-out infinite;
+}
+
+.wy_db_result__title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.wy_db_result--ok .wy_db_result__title {
+  color: #86efac;
+}
+
+.wy_db_result--error .wy_db_result__title {
+  color: #fca5a5;
+}
+
+.wy_db_result--loading .wy_db_result__title {
+  color: var(--wy_gold);
+}
+
+.wy_db_result__detail {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--wy_text_weak);
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.wy_db_tip {
+  margin-top: 22px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #6d7a91;
+}
+
+.wy_db_tip code {
+  color: var(--wy_text_weak);
+}
+
+/* 动画 */
+@keyframes wy_db_fade_up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wy_db_pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes wy_db_drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(40px, 30px, 0);
+  }
+}
+
+@keyframes wy_db_blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 640px) {
+  .wy_db_card {
+    padding: 26px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

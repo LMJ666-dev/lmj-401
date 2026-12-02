@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技新闻 | 图书借阅管理系统</title>
+  <!--
+    姓名：【梁铭巨】 | 学号：【24002120401】 |
+    时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+    说明：科技新闻列表页，展示后端接口地址与数据库中的新闻数据
+  -->
+  <link rel="stylesheet" href="css/wy_news.css">
+</head>
+
+<body class="wy_news_body">
+  <div class="wy_news_orb wy_news_orb--one"></div>
+  <div class="wy_news_orb wy_news_orb--two"></div>
+
+  <main class="wy_news_shell">
+    <nav class="wy_news_topbar">
+      <a class="wy_news_back" href="index.html">← 返回首页</a>
+      <span class="wy_news_badge">数据来源：MySQL · wy_tech_news</span>
+    </nav>
+
+    <header class="wy_news_head">
+      <h1 class="wy_news_title">科技新闻</h1>
+      <p class="wy_news_subtitle">以下内容由后端接口从数据库表中读取并返回。</p>
+    </header>
+
+    <!-- 接口信息 -->
+    <section class="wy_api">
+      <div class="wy_api__row">
+        <span class="wy_api__method">GET</span>
+        <a class="wy_api__link" id="wy_api_link" href="/api/news" target="_blank" rel="noopener">/api/news</a>
+      </div>
+      <p class="wy_api__desc">后端接口地址，点击可在新窗口查看原始 JSON 数据。</p>
+    </section>
+
+    <!-- 列表工具条 -->
+    <div class="wy_news_toolbar">
+      <span class="wy_news_count" id="wy_news_count">共 0 条新闻</span>
+      <button class="wy_news_refresh" id="wy_news_refresh" type="button">刷新数据</button>
+    </div>
+
+    <!-- 新闻列表 -->
+    <section class="wy_news_list" id="wy_news_list" aria-live="polite"></section>
+
+    <footer class="wy_news_footer">梁铭巨 · 24002120401 · 图书借阅管理系统</footer>
+  </main>
+
+  <script src="js/wy_news.js"></script>
+
+  <!-- 返回首页入口（悬浮） -->
+  <a id="lmj_homeLink" href="../24002120401-梁铭巨/index.html" style="position:fixed;right:14px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:20px;background:rgba(15,23,42,.85);backdrop-filter:blur(8px);color:#f5d78a;font-size:12px;text-decoration:none;border:1px solid rgba(245,215,138,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;">← 返回首页</a>
+</body>
+
+</html>

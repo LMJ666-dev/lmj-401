@@ -1,0 +1,337 @@
+/*
+ * 姓名：【梁铭巨】 | 学号：【24002120401】 |
+ * 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：语音识别页面样式（基础外壳复用 wy_chat.css）
+ */
+
+.wy_asr_card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 18px;
+  animation: wy_asr_in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wy_asr_recorder,
+.wy_asr_result {
+  padding: 26px 22px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+}
+
+.wy_asr_recorder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* 录音按钮 */
+.wy_asr_mic {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 176, 106, 0.55);
+  background: radial-gradient(circle at 30% 25%, rgba(216, 176, 106, 0.32), rgba(216, 176, 106, 0.06));
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.wy_asr_mic:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 34px rgba(216, 176, 106, 0.22);
+}
+
+.wy_asr_mic::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 176, 106, 0.2);
+}
+
+.wy_asr_mic__icon {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 16px;
+  height: 26px;
+  margin-left: -8px;
+  border-radius: 9px;
+  background: #f0d6a4;
+}
+
+.wy_asr_mic__icon::before,
+.wy_asr_mic__icon::after {
+  content: "";
+  position: absolute;
+}
+
+.wy_asr_mic__icon::before {
+  left: -8px;
+  top: 12px;
+  width: 32px;
+  height: 20px;
+  border: 2px solid #f0d6a4;
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+}
+
+.wy_asr_mic__icon::after {
+  left: 6px;
+  top: 34px;
+  width: 4px;
+  height: 8px;
+  background: #f0d6a4;
+  border-radius: 2px;
+}
+
+/* 录音中 */
+.wy_asr_mic--recording {
+  border-color: rgba(239, 108, 108, 0.8);
+  background: radial-gradient(circle at 30% 25%, rgba(239, 108, 108, 0.4), rgba(239, 108, 108, 0.08));
+  animation: wy_asr_pulse 1.6s ease-in-out infinite;
+}
+
+.wy_asr_mic--recording .wy_asr_mic__icon,
+.wy_asr_mic--recording .wy_asr_mic__icon::before,
+.wy_asr_mic--recording .wy_asr_mic__icon::after {
+  background: #ffd9d9;
+}
+
+.wy_asr_mic--recording .wy_asr_mic__icon::before {
+  background: transparent;
+  border-color: #ffd9d9;
+  border-top: none;
+}
+
+.wy_asr_timer {
+  margin-top: 22px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 30px;
+  letter-spacing: 1px;
+  color: #eef2f8;
+}
+
+.wy_asr_state {
+  margin-top: 8px;
+  min-height: 20px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #94a0b8;
+}
+
+.wy_asr_state--error {
+  color: #f08a8a;
+}
+
+/* 波形 */
+.wy_asr_wave {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  margin-top: 14px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.wy_asr_wave--active {
+  opacity: 1;
+}
+
+.wy_asr_wave span {
+  width: 4px;
+  height: 8px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #e6c481, #b98f45);
+  animation: wy_asr_bar 0.9s ease-in-out infinite;
+}
+
+.wy_asr_wave span:nth-child(2n) {
+  animation-delay: 0.12s;
+}
+
+.wy_asr_wave span:nth-child(3n) {
+  animation-delay: 0.24s;
+}
+
+.wy_asr_wave span:nth-child(5n) {
+  animation-delay: 0.36s;
+}
+
+/* 分隔与上传 */
+.wy_asr_divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 18px 0;
+  font-size: 12px;
+  color: #6f7c94;
+}
+
+.wy_asr_divider::before,
+.wy_asr_divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.wy_asr_upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.wy_asr_upload__btn {
+  font-size: 13px;
+  padding: 9px 18px;
+  color: #dfe7f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.wy_asr_upload:hover .wy_asr_upload__btn {
+  color: #d8b06a;
+  border-color: rgba(216, 176, 106, 0.55);
+}
+
+.wy_asr_upload__tip {
+  font-size: 11.5px;
+  color: #6f7c94;
+}
+
+/* 结果区 */
+.wy_asr_result {
+  display: flex;
+  flex-direction: column;
+}
+
+.wy_asr_result__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.wy_asr_result__head h2 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.wy_asr_result__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wy_asr_count {
+  font-size: 12px;
+  color: #8b98b0;
+}
+
+.wy_asr_btn {
+  font-size: 12px;
+  padding: 6px 12px;
+  color: #dfe7f5;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.wy_asr_btn:hover:not(:disabled) {
+  color: #d8b06a;
+  border-color: rgba(216, 176, 106, 0.5);
+}
+
+.wy_asr_btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wy_asr_text {
+  flex: 1;
+  min-height: 220px;
+  padding: 14px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #eef2f8;
+  background: rgba(9, 13, 20, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  outline: none;
+  resize: vertical;
+}
+
+.wy_asr_text:focus {
+  border-color: rgba(216, 176, 106, 0.45);
+}
+
+@keyframes wy_asr_in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wy_asr_pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 108, 108, 0.28);
+  }
+
+  50% {
+    box-shadow: 0 0 0 16px rgba(239, 108, 108, 0);
+  }
+}
+
+@keyframes wy_asr_bar {
+
+  0%,
+  100% {
+    height: 8px;
+  }
+
+  50% {
+    height: 28px;
+  }
+}
+
+@media (max-width: 860px) {
+  .wy_asr_card {
+    grid-template-columns: 1fr;
+  }
+
+  .wy_asr_text {
+    min-height: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

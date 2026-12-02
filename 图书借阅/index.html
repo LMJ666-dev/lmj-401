@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图书借阅管理系统 | 梁铭巨</title>
+  <meta name="description" content="课程作业：图书借阅管理系统 - 梁铭巨 24002120401">
+  <!--
+    姓名：【梁铭巨】 | 学号：【24002120401】 |
+    时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+    说明：项目首页，包含个人信息、项目信息、页面导航与 canvas 背景动画
+  -->
+  <link rel="stylesheet" href="css/wy_index.css">
+</head>
+
+<body class="wy_body">
+  <!-- 背景动画画布 -->
+  <canvas id="wy_bg_canvas" class="wy_bg_canvas"></canvas>
+  <div class="wy_bg_glow wy_bg_glow--one"></div>
+  <div class="wy_bg_glow wy_bg_glow--two"></div>
+
+  <main class="wy_shell">
+    <!-- 顶部：个人信息与项目信息 -->
+    <header class="wy_hero">
+      <p class="wy_hero__eyebrow">课程作业 · <span id="wy_category">自选</span></p>
+      <h1 class="wy_hero__title" id="wy_project_name">图书借阅管理系统</h1>
+      <p class="wy_hero__subtitle">
+        基于原生前端与 Node.js + Express 的图书借阅管理平台，提供图书检索、借阅登记与读者管理。
+      </p>
+
+      <ul class="wy_meta">
+        <li class="wy_meta__item">
+          <span class="wy_meta__label">姓名</span>
+          <span class="wy_meta__value" id="wy_author">梁铭巨</span>
+        </li>
+        <li class="wy_meta__item">
+          <span class="wy_meta__label">学号</span>
+          <span class="wy_meta__value" id="wy_student_id">24002120401</span>
+        </li>
+        <li class="wy_meta__item">
+          <span class="wy_meta__label">项目类别</span>
+          <span class="wy_meta__value" id="wy_category_meta">自选</span>
+        </li>
+      </ul>
+    </header>
+
+    <!-- 页面导航 -->
+    <section class="wy_nav" aria-labelledby="wy_nav_title">
+      <div class="wy_nav__head">
+        <h2 class="wy_nav__title" id="wy_nav_title">页面导航</h2>
+        <p class="wy_nav__hint">已完成的页面会持续追加到这里</p>
+      </div>
+
+      <div class="wy_nav__grid">
+        <a class="wy_card" href="index.html">
+          <span class="wy_card__index">01</span>
+          <span class="wy_card__name">首页</span>
+          <span class="wy_card__desc">项目介绍与全部页面入口</span>
+          <span class="wy_card__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="wy_card" href="database.html">
+          <span class="wy_card__index">02</span>
+          <span class="wy_card__name">数据库连接</span>
+          <span class="wy_card__desc">输入账号密码测试 MySQL 连接状态</span>
+          <span class="wy_card__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="wy_card" href="news.html">
+          <span class="wy_card__index">03</span>
+          <span class="wy_card__name">科技新闻</span>
+          <span class="wy_card__desc">数据库中的科技新闻列表与接口地址</span>
+          <span class="wy_card__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="wy_card" href="books.html">
+          <span class="wy_card__index">04</span>
+          <span class="wy_card__name">图书图文列表</span>
+          <span class="wy_card__desc">数据库中的图书封面与图文信息</span>
+          <span class="wy_card__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="wy_card" href="chat.html">
+          <span class="wy_card__index">05</span>
+          <span class="wy_card__name">美食街在线客服</span>
+          <span class="wy_card__desc">只答营业时间、招牌菜与配送范围</span>
+          <span class="wy_card__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="wy_card" href="service.html">
+          <span class="wy_card__index">06</span>
+          <span class="wy_card__name">在线客服</span>
+          <span class="wy_card__desc">借阅规则咨询与问题答疑（七牛云 AI）</span>
+          <span class="wy_card__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="wy_card" href="asr.html">
+          <span class="wy_card__index">07</span>
+          <span class="wy_card__name">语音识别</span>
+          <span class="wy_card__desc">录音或上传音频，转写为文字（Qwen-Audio-ASR）</span>
+          <span class="wy_card__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="wy_card" href="llm-practice.html">
+          <span class="wy_card__index">08</span>
+          <span class="wy_card__name">LLM 实践验收</span>
+          <span class="wy_card__desc">知识库问答、图片识别、语音输入与测试用例汇总</span>
+          <span class="wy_card__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 页脚：后端服务状态 -->
+    <footer class="wy_footer">
+      <span class="wy_status">
+        <span class="wy_status__dot" id="wy_status_dot"></span>
+        <span id="wy_status_text">正在检测后端服务…</span>
+      </span>
+      <span class="wy_footer__copy">梁铭巨 · 24002120401 · 图书借阅管理系统</span>
+    </footer>
+  </main>
+
+  <script src="js/wy_index.js"></script>
+
+  <!-- 返回首页入口（悬浮） -->
+  <a id="lmj_homeLink" href="../24002120401-梁铭巨/index.html" style="position:fixed;right:14px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:20px;background:rgba(15,23,42,.85);backdrop-filter:blur(8px);color:#f5d78a;font-size:12px;text-decoration:none;border:1px solid rgba(245,215,138,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;">← 返回首页</a>
+</body>
+
+</html>

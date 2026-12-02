@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线客服 | 图书借阅管理系统</title>
+  <!--
+    姓名：【梁铭巨】 | 学号：【24002120401】 |
+    时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+    说明：在线客服页面，接入七牛云 AI 推理接口
+  -->
+  <link rel="stylesheet" href="css/wy_chat.css">
+  <link rel="stylesheet" href="css/wy_service.css">
+</head>
+
+<body class="wy_chat_body">
+  <div class="wy_chat_orb wy_chat_orb--one"></div>
+  <div class="wy_chat_orb wy_chat_orb--two"></div>
+
+  <main class="wy_service_shell">
+    <nav class="wy_chat_topbar">
+      <a class="wy_chat_back" href="index.html">← 返回首页</a>
+      <div class="wy_chat_topbar__right">
+        <span class="wy_chat_badge" id="wy_service_model_badge">模型加载中</span>
+        <span class="wy_chat_user">
+          <span class="wy_chat_user__name">梁铭巨</span>
+          <span class="wy_chat_user__id">24002120401</span>
+        </span>
+      </div>
+    </nav>
+
+    <header class="wy_chat_head">
+      <h1 class="wy_chat_title">在线客服</h1>
+      <p class="wy_chat_subtitle">借阅规则、续借流程、账号问题，都可以直接咨询在线客服。</p>
+      <div class="wy_chat_meta">
+        <span class="wy_chat_meta__item">
+          <span class="wy_chat_meta__method">POST</span>
+          <a href="/api/service/config" target="_blank" rel="noopener">/api/service/chat</a>
+        </span>
+        <span class="wy_chat_meta__item" id="wy_service_key_state">服务状态检测中…</span>
+      </div>
+    </header>
+
+    <div class="wy_service_layout">
+      <!-- 左侧信息栏 -->
+      <aside class="wy_service_aside">
+        <section class="wy_service_panel">
+          <div class="wy_service_status">
+            <span class="wy_service_status__dot"></span>
+            <span class="wy_service_status__text">客服在线</span>
+          </div>
+          <p class="wy_service_status__desc">由七牛云大模型驱动，通常 1 分钟内回复。</p>
+          <ul class="wy_service_info">
+            <li><span>服务时间</span><strong>9:00 - 21:00</strong></li>
+            <li><span>人工电话</span><strong>010-88886666</strong></li>
+            <li><span>服务邮箱</span><strong>support@wy-library.cn</strong></li>
+          </ul>
+        </section>
+
+        <section class="wy_service_panel">
+          <h2 class="wy_service_panel__title">常见问题</h2>
+          <div class="wy_service_faq" id="wy_service_faq">
+            <button type="button" class="wy_service_faq__item" data-wy-question="一本书可以借多久？可以续借吗？">一本书可以借多久？</button>
+            <button type="button" class="wy_service_faq__item" data-wy-question="逾期归还怎么收费？">逾期归还怎么收费？</button>
+            <button type="button" class="wy_service_faq__item" data-wy-question="一次最多能借几本书？">一次最多能借几本书？</button>
+            <button type="button" class="wy_service_faq__item" data-wy-question="账号密码忘了怎么办？">账号密码忘了怎么办？</button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- 右侧聊天窗口 -->
+      <section class="wy_chat_card wy_service_chat">
+        <div class="wy_chat_card__head">
+          <span class="wy_chat_ai">
+            <span class="wy_chat_ai__dot"></span>
+            客服小助手
+          </span>
+          <button class="wy_chat_clear" id="wy_service_clear" type="button">清空对话</button>
+        </div>
+
+        <div class="wy_chat_messages" id="wy_service_messages" aria-live="polite"></div>
+
+        <form class="wy_chat_composer" id="wy_service_form">
+          <textarea class="wy_chat_input" id="wy_service_input" rows="1" maxlength="1000"
+            placeholder="请描述您遇到的问题，Enter 发送，Shift + Enter 换行"></textarea>
+          <button class="wy_chat_send" id="wy_service_send" type="submit">发送</button>
+        </form>
+        <p class="wy_chat_hint">回答由 AI 生成，涉及账号与赔偿问题请联系人工客服</p>
+      </section>
+    </div>
+
+    <footer class="wy_chat_footer">梁铭巨 · 24002120401 · 图书借阅管理系统</footer>
+  </main>
+
+  <script src="js/wy_service.js"></script>
+
+  <!-- 返回首页入口（悬浮） -->
+  <a id="lmj_homeLink" href="../24002120401-梁铭巨/index.html" style="position:fixed;right:14px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:20px;background:rgba(15,23,42,.85);backdrop-filter:blur(8px);color:#f5d78a;font-size:12px;text-decoration:none;border:1px solid rgba(245,215,138,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;">← 返回首页</a>
+</body>
+
+</html>

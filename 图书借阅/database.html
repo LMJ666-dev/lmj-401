@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接 | 图书借阅管理系统</title>
+  <!--
+    姓名：【梁铭巨】 | 学号：【24002120401】 |
+    时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+    说明：数据库连接测试页，输入用户名与密码连接 MySQL
+  -->
+  <link rel="stylesheet" href="css/wy_database.css">
+</head>
+
+<body class="wy_db_body">
+  <div class="wy_db_orb wy_db_orb--one"></div>
+  <div class="wy_db_orb wy_db_orb--two"></div>
+
+  <main class="wy_db_shell">
+    <nav class="wy_db_topbar">
+      <a class="wy_db_back" href="index.html">← 返回首页</a>
+      <span class="wy_db_badge">MySQL · 连接测试</span>
+    </nav>
+
+    <header class="wy_db_head">
+      <h1 class="wy_db_title">数据库连接</h1>
+      <p class="wy_db_subtitle">输入数据库用户名与密码，测试与 MySQL 服务的连接状态。</p>
+    </header>
+
+    <section class="wy_db_card">
+      <form class="wy_db_form" id="wy_db_form" autocomplete="off">
+        <div class="wy_db_field">
+          <label class="wy_db_label" for="wy_db_user">用户名</label>
+          <input class="wy_db_input" id="wy_db_user" name="user" type="text" placeholder="请输入数据库用户名" required>
+        </div>
+
+        <div class="wy_db_field">
+          <label class="wy_db_label" for="wy_db_password">密码</label>
+          <input class="wy_db_input" id="wy_db_password" name="password" type="password"
+            placeholder="请输入数据库密码" required>
+        </div>
+
+        <div class="wy_db_host">
+          主机地址：<span id="wy_db_host">读取配置中…</span>
+        </div>
+
+        <button class="wy_db_submit" id="wy_db_submit" type="submit">连接数据库</button>
+      </form>
+
+      <div class="wy_db_result" id="wy_db_result" hidden>
+        <span class="wy_db_result__icon" id="wy_db_result_icon"></span>
+        <div class="wy_db_result__body">
+          <p class="wy_db_result__title" id="wy_db_result_title"></p>
+          <p class="wy_db_result__detail" id="wy_db_result_detail"></p>
+        </div>
+      </div>
+    </section>
+
+    <p class="wy_db_tip">默认账号信息读取自后端 <code>backend/.env</code> 配置，可直接修改后重新连接。</p>
+  </main>
+
+  <script src="js/wy_database.js"></script>
+
+  <!-- 返回首页入口（悬浮） -->
+  <a id="lmj_homeLink" href="../24002120401-梁铭巨/index.html" style="position:fixed;right:14px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:20px;background:rgba(15,23,42,.85);backdrop-filter:blur(8px);color:#f5d78a;font-size:12px;text-decoration:none;border:1px solid rgba(245,215,138,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;">← 返回首页</a>
+</body>
+
+</html>

@@ -1,0 +1,344 @@
+/*
+ * 姓名：【梁铭巨】 | 学号：【24002120401】 |
+ * 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：知识库抽屉、图片预览、语音输入等扩展样式
+ */
+
+.wy_chat_kb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #94a0b8;
+}
+
+.wy_chat_kb input[type="checkbox"] {
+  appearance: none;
+  width: 34px;
+  height: 19px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.wy_chat_kb input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #e7edf7;
+  transition: transform 0.25s ease;
+}
+
+.wy_chat_kb input[type="checkbox"]:checked {
+  background: rgba(216, 176, 106, 0.75);
+}
+
+.wy_chat_kb input[type="checkbox"]:checked::after {
+  transform: translateX(15px);
+  background: #1b2230;
+}
+
+.wy_chat_kb_btn {
+  font-size: 12px;
+  padding: 7px 12px;
+  color: #dfe7f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.wy_chat_kb_btn:hover {
+  color: #d8b06a;
+  border-color: rgba(216, 176, 106, 0.55);
+}
+
+/* 输入区工具按钮 */
+.wy_chat_composer {
+  flex-wrap: wrap;
+}
+
+.wy_chat_tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px 10px;
+  width: 100%;
+}
+
+.wy_chat_tool {
+  font-size: 12px;
+  padding: 6px 12px;
+  color: #b9c6da;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.wy_chat_tool:hover {
+  color: #d8b06a;
+  border-color: rgba(216, 176, 106, 0.5);
+}
+
+.wy_chat_tool--active {
+  color: #ffb3b3;
+  border-color: rgba(239, 108, 108, 0.65);
+  animation: wy_kb_blink 1.4s ease-in-out infinite;
+}
+
+@keyframes wy_kb_blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.wy_chat_tool__tip {
+  font-size: 11.5px;
+  color: #6f7c94;
+}
+
+/* 待发送图片预览 */
+.wy_chat_preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0 2px 10px;
+}
+
+.wy_chat_preview[hidden] {
+  display: none;
+}
+
+.wy_chat_preview img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.wy_chat_preview button {
+  font-size: 12px;
+  color: #f0a0a0;
+  background: transparent;
+  border: 1px solid rgba(240, 160, 160, 0.4);
+  border-radius: 8px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+/* 消息内图片与引用 */
+.wy_chat_msg__bubble img.wy_chat_msg__image {
+  display: block;
+  max-width: 220px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.wy_chat_msg__cites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.wy_chat_msg__cite {
+  font-size: 11px;
+  padding: 3px 8px;
+  color: #d8b06a;
+  border: 1px solid rgba(216, 176, 106, 0.35);
+  border-radius: 999px;
+  background: rgba(216, 176, 106, 0.08);
+}
+
+/* 知识库抽屉 */
+.wy_kb_drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 30;
+  width: min(420px, 92vw);
+  height: 100%;
+  padding: 22px;
+  overflow-y: auto;
+  background: rgba(14, 19, 28, 0.97);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: -18px 0 42px rgba(0, 0, 0, 0.42);
+  transform: translateX(102%);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wy_kb_drawer[hidden] {
+  display: block;
+  pointer-events: none;
+}
+
+.wy_kb_drawer--open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.wy_kb_drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.wy_kb_drawer__head h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.wy_kb_drawer__close {
+  font-size: 18px;
+  line-height: 1;
+  color: #94a0b8;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.wy_kb_drawer__desc {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #8b98b0;
+  margin-bottom: 16px;
+}
+
+.wy_kb_form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.wy_kb_form input[type="text"] {
+  font-size: 12.5px;
+  padding: 9px 11px;
+  color: #eef2f8;
+  background: rgba(9, 13, 20, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  outline: none;
+}
+
+.wy_kb_form__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wy_kb_form__file {
+  font-size: 12px;
+  color: #b9c6da;
+}
+
+.wy_kb_status {
+  min-height: 18px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #8b98b0;
+}
+
+.wy_kb_status--ok {
+  color: #6fd6a3;
+}
+
+.wy_kb_status--error {
+  color: #f08a8a;
+}
+
+.wy_kb_stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #8b98b0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 12px;
+}
+
+.wy_kb_item {
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 10px;
+}
+
+.wy_kb_item__name {
+  font-size: 13px;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.wy_kb_item__meta {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #8b98b0;
+}
+
+.wy_kb_item__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.wy_kb_item__actions button {
+  font-size: 11.5px;
+  padding: 5px 10px;
+  color: #c9d4e6;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.wy_kb_item__actions button:hover {
+  color: #d8b06a;
+  border-color: rgba(216, 176, 106, 0.5);
+}
+
+.wy_kb_item__actions button[data-wy-action="delete"]:hover {
+  color: #f08a8a;
+  border-color: rgba(240, 138, 138, 0.5);
+}
+
+.wy_kb_mask {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  background: rgba(4, 7, 12, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.wy_kb_mask[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .wy_chat_tool__tip {
+    display: none;
+  }
+}

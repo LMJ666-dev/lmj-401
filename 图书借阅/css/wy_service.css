@@ -1,0 +1,180 @@
+/*
+ * 姓名：【梁铭巨】 | 学号：【24002120401】 |
+ * 时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：在线客服页面布局样式（聊天气泡等基础样式复用 wy_chat.css）
+ */
+
+.wy_service_shell {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 94vw);
+  margin: 0 auto;
+  padding: 40px 0 50px;
+}
+
+.wy_service_layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* 左侧信息栏 */
+.wy_service_aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wy_service_panel {
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  animation: wy_service_in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wy_service_status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.wy_service_status__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.15);
+  animation: wy_service_pulse 2s infinite;
+}
+
+.wy_service_status__desc {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #94a0b8;
+}
+
+.wy_service_info {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.wy_service_info li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wy_service_info span {
+  color: #94a0b8;
+}
+
+.wy_service_info strong {
+  font-weight: 600;
+  color: #eef2f8;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.wy_service_panel__title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.wy_service_faq {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.wy_service_faq__item {
+  width: 100%;
+  text-align: left;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #dfe7f5;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.wy_service_faq__item:hover {
+  color: #d8b06a;
+  border-color: rgba(216, 176, 106, 0.5);
+  transform: translateX(3px);
+}
+
+/* 右侧聊天卡片撑满高度 */
+.wy_service_chat {
+  animation: wy_service_in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.wy_service_chat .wy_chat_messages {
+  height: min(58vh, 470px);
+}
+
+@keyframes wy_service_in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wy_service_pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.35);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(52, 211, 153, 0);
+  }
+}
+
+@media (max-width: 900px) {
+  .wy_service_layout {
+    grid-template-columns: 1fr;
+  }
+
+  .wy_service_chat .wy_chat_messages {
+    height: 52vh;
+  }
+
+  .wy_service_info {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

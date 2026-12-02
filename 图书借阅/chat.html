@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中华美食街在线客服</title>
+  <!--
+    姓名：【梁铭巨】 | 学号：【24002120401】 |
+    时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+    说明：基于硅基流动大模型接口的 AI 聊天页面
+  -->
+  <link rel="stylesheet" href="css/wy_chat.css">
+  <link rel="stylesheet" href="css/wy_kb.css">
+</head>
+
+<body class="wy_chat_body">
+  <div class="wy_chat_orb wy_chat_orb--one"></div>
+  <div class="wy_chat_orb wy_chat_orb--two"></div>
+
+  <main class="wy_chat_shell">
+    <nav class="wy_chat_topbar">
+      <a class="wy_chat_back" href="index.html">← 返回首页</a>
+      <div class="wy_chat_topbar__right">
+        <label class="wy_chat_kb">
+          <input type="checkbox" id="wy_chat_kb_switch" checked>
+          <span>知识库问答</span>
+        </label>
+        <button class="wy_chat_kb_btn" id="wy_chat_kb_open" type="button">知识库管理</button>
+        <label class="wy_chat_switch">
+          <span class="wy_chat_switch__label">平台</span>
+          <select class="wy_chat_switch__select" id="wy_chat_provider">
+            <option value="">加载中…</option>
+          </select>
+        </label>
+        <span class="wy_chat_badge" id="wy_chat_model_badge">模型加载中</span>
+        <span class="wy_chat_user">
+          <span class="wy_chat_user__name">梁铭巨</span>
+          <span class="wy_chat_user__id">24002120401</span>
+        </span>
+      </div>
+    </nav>
+
+    <header class="wy_chat_head">
+      <h1 class="wy_chat_title">中华美食街在线客服</h1>
+      <p class="wy_chat_subtitle">可咨询营业时间、招牌菜与配送范围；其他问题会引导您留言。</p>
+      <div class="wy_chat_meta">
+        <span class="wy_chat_meta__item">
+          <span class="wy_chat_meta__method">POST</span>
+          <a href="/api/chat" target="_blank" rel="noopener">/api/chat</a>
+        </span>
+        <span class="wy_chat_meta__item" id="wy_chat_key_state">Key 状态检测中…</span>
+      </div>
+    </header>
+
+    <section class="wy_chat_card">
+      <div class="wy_chat_card__head">
+        <span class="wy_chat_ai">
+          <span class="wy_chat_ai__dot"></span>
+          美食街客服
+        </span>
+        <button class="wy_chat_clear" id="wy_chat_clear" type="button">清空对话</button>
+      </div>
+
+      <div class="wy_chat_messages" id="wy_chat_messages" aria-live="polite">
+        <!-- 初始欢迎内容由脚本渲染 -->
+      </div>
+
+      <form class="wy_chat_composer" id="wy_chat_form">
+        <div class="wy_chat_preview" id="wy_chat_preview" hidden>
+          <img id="wy_chat_preview_img" alt="待发送图片">
+          <button id="wy_chat_preview_remove" type="button">移除图片</button>
+        </div>
+        <div class="wy_chat_tools">
+          <button class="wy_chat_tool" id="wy_chat_image_btn" type="button">图片</button>
+          <button class="wy_chat_tool" id="wy_chat_voice_btn" type="button">语音</button>
+          <button class="wy_chat_tool" id="wy_chat_demo_btn" type="button">示例图片</button>
+          <input type="file" id="wy_chat_image_file" accept="image/png,image/jpeg,image/webp" hidden>
+          <span class="wy_chat_tool__tip" id="wy_chat_tool_tip">可发送图片，或点击语音后说话</span>
+        </div>
+        <textarea class="wy_chat_input" id="wy_chat_input" rows="1" maxlength="2000"
+          placeholder="咨询营业时间、招牌菜或配送范围，Enter 发送"></textarea>
+        <button class="wy_chat_send" id="wy_chat_send" type="submit">发送</button>
+      </form>
+      <p class="wy_chat_hint">仅回答营业时间、招牌菜、配送范围三类问题 · 其他问题请留言</p>
+    </section>
+
+    <footer class="wy_chat_footer">梁铭巨 · 24002120401 · 中华美食街在线客服</footer>
+  </main>
+
+  <div class="wy_kb_mask" id="wy_kb_mask" hidden></div>
+
+  <aside class="wy_kb_drawer" id="wy_kb_drawer" hidden>
+    <div class="wy_kb_drawer__head">
+      <h2>知识库资料</h2>
+      <button class="wy_kb_drawer__close" id="wy_kb_close" type="button">×</button>
+    </div>
+    <p class="wy_kb_drawer__desc">
+      支持 txt / md / docx / pdf / pptx，上传后自动解析、分块并向量化。开启「知识库问答」后，客服会依据资料回答并标注引用编号。
+    </p>
+
+    <div class="wy_kb_form">
+      <input type="file" class="wy_kb_form__file" id="wy_kb_file" accept=".txt,.md,.docx,.pdf,.pptx">
+      <input type="text" id="wy_kb_category" placeholder="资料分类，例如：美食街" value="美食街" maxlength="40">
+      <div class="wy_kb_form__actions">
+        <button class="wy_chat_kb_btn" id="wy_kb_upload" type="button">上传并建立索引</button>
+        <button class="wy_chat_kb_btn" id="wy_kb_refresh" type="button">刷新列表</button>
+      </div>
+      <p class="wy_kb_status" id="wy_kb_status"></p>
+    </div>
+
+    <div class="wy_kb_stats">
+      <span id="wy_kb_stats">资料加载中…</span>
+      <span>引用编号对应资料片段</span>
+    </div>
+    <div id="wy_kb_list"></div>
+  </aside>
+
+  <script src="js/wy_audio.js"></script>
+  <script src="js/wy_chat.js"></script>
+
+  <!-- 返回首页入口（悬浮） -->
+  <a id="lmj_homeLink" href="../24002120401-梁铭巨/index.html" style="position:fixed;right:14px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:20px;background:rgba(15,23,42,.85);backdrop-filter:blur(8px);color:#f5d78a;font-size:12px;text-decoration:none;border:1px solid rgba(245,215,138,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;">← 返回首页</a>
+</body>
+
+</html>
