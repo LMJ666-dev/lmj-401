@@ -1,0 +1,132 @@
+<!-- 高级网页设计I 四级项目1 | 学号：24002120401 | 姓名：梁铭巨 | 选题：掌上英雄联盟 App 移动端页面还原 | 技术：HTML+CSS -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>掌上英雄联盟 - 我的</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-mine">
+
+<div class="screen">
+
+  <!-- 全屏美术背景 -->
+  <div class="m-art"></div>
+
+  <!-- 顶部状态栏 / 品牌胶囊 / 去签到 均由美术图承载 -->
+
+  <!-- 资料区 / 数据行 / 标签行 由顶部美术图承载 -->
+
+  <!-- 页签 -->
+  <div class="m-tabs">
+    <a href="#">动态</a>
+    <a class="on" href="#">战绩</a>
+    <a href="#">能力</a>
+    <a href="#">时刻</a>
+    <a href="#">资产</a>
+  </div>
+
+  <!-- 战绩总览 -->
+  <div class="ovc">
+    <div class="ovc-cap"></div>
+    <div class="ovc-t">战绩总览<i>›</i></div>
+    <div class="col c1">
+      <img class="ico1" src="images/p4_c1.png" alt="">
+      <div class="lb">暂无段位</div>
+      <div class="num">155</div>
+      <div class="sub">赛段总场次</div>
+    </div>
+    <div class="col c2">
+      <img class="ico2" src="images/p4_c2.png" alt="">
+      <div class="lb">常玩海斗</div>
+      <div class="num">52.9<span>%</span></div>
+      <div class="sub">赛段总胜率</div>
+    </div>
+    <div class="col c3">
+      <img class="ico3" src="images/p4_c3.png" alt="">
+      <div class="lb">常玩英雄<i>›</i></div>
+      <div class="num">41</div>
+      <div class="sub">赛段MVP/SVP数</div>
+    </div>
+  </div>
+  <div class="m-ribbon"></div>
+
+  <!-- 全部战绩行 -->
+  <div class="allrow">
+    <a class="allt" href="#">全部战绩<i>⌄</i></a>
+    <a class="win3" href="#"><b>3</b>连胜</a>
+    <a class="qb" href="#">首胜<i>!</i></a>
+    <a class="eye" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12s3.6-5.6 9-5.6S21 12 21 12s-3.6 5.6-9 5.6S3 12 3 12z"/><circle cx="12" cy="12" r="2.4"/><path d="m4 19 16-14"/></svg>
+    </a>
+    <a class="zh" href="#">对战助手<i>›</i></a>
+  </div>
+
+  <!-- 战绩 1 -->
+  <div class="mrow r1">
+    <img class="mv" src="images/p4_av1.jpg" alt="">
+    <div class="win">胜利</div>
+    <div class="sub">海克斯大乱斗</div>
+    <div class="kda">4/19/20</div>
+    <div class="score">6.5</div>
+    <div class="you">友</div>
+    <div class="tm">12 小时前</div>
+    <div class="arw">›</div>
+  </div>
+
+  <!-- 战绩 2 -->
+  <div class="mrow r2">
+    <img class="mv" src="images/p4_av2.jpg" alt="">
+    <div class="win">胜利</div>
+    <div class="sub">海克斯大乱斗</div>
+    <div class="kda">13/8/33</div>
+    <div class="score">12.5</div>
+    <div class="you">友</div>
+    <div class="tm">12 小时前</div>
+    <div class="arw">›</div>
+  </div>
+
+  <!-- 战绩 3 -->
+  <div class="mrow r3">
+    <img class="mv" src="images/p4_av3.jpg" alt="">
+    <div class="win">胜利<b>MVP</b><i class="out">最高输出</i></div>
+    <div class="sub">海克斯大乱斗</div>
+    <div class="kda">12/13/19</div>
+    <div class="score">11.7</div>
+    <div class="you">友</div>
+    <div class="tm">12 小时前</div>
+    <div class="arw">›</div>
+  </div>
+
+</div>
+
+<!-- 底部导航 -->
+<nav class="tabbar">
+  <a class="tab" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4.2 6.6 11 9.1c.6.2 1.4.2 2 0l6.8-2.5c.5-.2 1 .2.9.8l-1.6 7.9c-.1.4-.3.7-.6.9l-5.9 4.3c-.4.3-1 .3-1.4 0l-5.9-4.3c-.3-.2-.5-.5-.6-.9L3.3 7.4c-.1-.6.4-1 .9-.8z"/></svg>
+    <span>首页</span>
+  </a>
+  <a class="tab" href="friend.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7.5l-4.8 3.4c-.4.3-.9 0-.9-.5v-2.9H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="9" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="16" cy="10.5" r=".9" fill="currentColor" stroke="none"/></svg>
+    <span>好友</span>
+  </a>
+  <a class="tab" href="#">
+    <div class="plus">+</div>
+  </a>
+  <a class="tab" href="shop.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2.5"/><path d="M8.5 7V5.4A1.4 1.4 0 0 1 9.9 4h4.2a1.4 1.4 0 0 1 1.4 1.4V7"/><path d="m12 11.2 2.6 1.8-2.6 2-2.6-2z"/></svg>
+    <span>商城</span>
+  </a>
+  <a class="tab on" href="mine.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.6-3.4 3.3-5.4 6.5-5.4s5.9 2 6.5 5.4"/></svg>
+    <span>我的</span>
+  </a>
+</nav>
+
+
+<!-- 返回首页入口（悬浮） -->
+<a id="lmj_homeLink" href="../24002120401-梁铭巨/index.html" style="position:fixed;right:10px;bottom:82px;z-index:9999;display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:20px;background:rgba(11,20,33,.82);backdrop-filter:blur(8px);color:#f5d78a;font-size:12px;text-decoration:none;border:1px solid rgba(245,215,138,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;">← 返回首页</a>
+</body>
+</html>
+

@@ -1,0 +1,115 @@
+<!-- 高级网页设计I 四级项目1 | 学号：24002120401 | 姓名：梁铭巨 | 选题：掌上英雄联盟 App 移动端页面还原 | 技术：HTML+CSS -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>掌上英雄联盟 - 商城</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-shop">
+
+<div class="screen">
+
+  <!-- 状态栏 -->
+  <div class="statusbar">
+    <div class="time">10:18</div>
+    <div class="status-r">
+      <div class="signal"><i></i><i></i><i></i><i></i></div>
+      <div class="net">5G</div>
+      <div class="battery">98</div>
+    </div>
+  </div>
+
+  <!-- 顶栏 -->
+  <div class="brand s-brand">
+    <div class="logo"><img src="images/logo_lol.png" alt="英雄联盟"></div>
+    <div class="swap">⇄</div>
+  </div>
+  <a class="s-spark" href="#"><img src="images/p3_spark.png" alt="星光"></a>
+
+  <!-- 搜索行 -->
+  <div class="s-search">
+    <span class="txt">德玛西亚 网通 | HANBOGEBOKI#74716</span>
+    <i class="pc">⌗</i>
+  </div>
+  <div class="s-tools">
+    <img src="images/p3_ic_msg.png" alt="消息">
+    <img src="images/p3_ic_fav.png" alt="收藏">
+    <img src="images/p3_ic_cart.png" alt="购物车">
+  </div>
+
+  <!-- 签到横幅 -->
+  <div class="s-ban">
+    <div class="wm">LEAGUE OF LEGENDS</div>
+    <div class="t1">12月已累计签到<i class="zero"></i>天<i class="info">?</i></div>
+    <div class="t2">完成签到后展示绑定角色&nbsp;|&nbsp;领奖记录</div>
+    <a class="more" href="#">展开<i>⌄</i></a>
+  </div>
+  <img class="s-mascot" src="images/p3_mascot3.png" alt="福利">
+
+  <!-- 6 个分类入口 -->
+  <div class="cats">
+    <a href="#"><img src="images/p3_c1.png" alt=""><span>英雄</span></a>
+    <a href="#"><img src="images/p3_c2.png" alt=""><span>皮肤</span></a>
+    <a href="#"><img src="images/p3_c3.png" alt=""><span>云顶</span></a>
+    <a href="#"><img src="images/p3_c4.png" alt=""><span>礼包</span></a>
+    <a href="#"><img src="images/p3_c5.png" alt=""><span>其他</span></a>
+    <a href="#"><img src="images/p3_c6.png" alt=""><span>周边</span></a>
+  </div>
+
+  <!-- 分类 Tab -->
+  <div class="shop-tabs">
+    <a class="on" href="#">商城</a>
+    <a href="#">活动</a>
+    <a href="#">通行证</a>
+  </div>
+
+  <!-- 英雄头像横排 -->
+  <div class="heroes">
+    <a class="h on" href="#"><img src="images/p3_av1.jpg" alt=""></a>
+    <a class="h" href="#"><img src="images/p3_av2.jpg" alt=""></a>
+    <a class="h" href="#"><img src="images/p3_av3.jpg" alt=""></a>
+    <a class="h" href="#"><img src="images/p3_av4.jpg" alt=""></a>
+    <a class="h" href="#"><img src="images/p3_av5.jpg" alt=""></a>
+    <a class="h" href="#"><img src="images/p3_av6.jpg" alt=""></a>
+    <a class="h" href="#"><img src="images/p3_av7.jpg" alt=""></a>
+  </div>
+
+  <!-- 焦点大图 -->
+  <div class="shop-hero">
+    <img src="images/p3_banner.jpg" alt="聚光灯下 自有焦点">
+  </div>
+
+</div>
+
+<!-- 底部导航 -->
+<nav class="tabbar">
+  <a class="tab" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4.2 6.6 11 9.1c.6.2 1.4.2 2 0l6.8-2.5c.5-.2 1 .2.9.8l-1.6 7.9c-.1.4-.3.7-.6.9l-5.9 4.3c-.4.3-1 .3-1.4 0l-5.9-4.3c-.3-.2-.5-.5-.6-.9L3.3 7.4c-.1-.6.4-1 .9-.8z"/></svg>
+    <span>首页</span>
+  </a>
+  <a class="tab" href="friend.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7.5l-4.8 3.4c-.4.3-.9 0-.9-.5v-2.9H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="9" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="16" cy="10.5" r=".9" fill="currentColor" stroke="none"/></svg>
+    <span>好友</span>
+    <b class="badge">97</b>
+  </a>
+  <a class="tab" href="#">
+    <div class="plus">+</div>
+  </a>
+  <a class="tab on" href="shop.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2.5"/><path d="M8.5 7V5.4A1.4 1.4 0 0 1 9.9 4h4.2a1.4 1.4 0 0 1 1.4 1.4V7"/><path d="m12 11.2 2.6 1.8-2.6 2-2.6-2z"/></svg>
+    <span>商城</span>
+  </a>
+  <a class="tab" href="mine.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.6-3.4 3.3-5.4 6.5-5.4s5.9 2 6.5 5.4"/></svg>
+    <span>我的</span>
+  </a>
+</nav>
+
+
+<!-- 返回首页入口（悬浮） -->
+<a id="lmj_homeLink" href="../24002120401-梁铭巨/index.html" style="position:fixed;right:10px;bottom:82px;z-index:9999;display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:20px;background:rgba(11,20,33,.82);backdrop-filter:blur(8px);color:#f5d78a;font-size:12px;text-decoration:none;border:1px solid rgba(245,215,138,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;">← 返回首页</a>
+</body>
+</html>
+

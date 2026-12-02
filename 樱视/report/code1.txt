@@ -1,0 +1,6 @@
+.s-ban {position: absolute left: 12px top: 124.3px width: 336px height: 76.4px border-radius: 10px background: linear-gradient(100deg, #a9fbe2 0%, #93f6de 55%, #86f0e2 100%) overflow: hidden; }
+.s-ban .wm {font-size: 22px bottom: -3px opacity: .85; }
+.s-ban .t1 {position: absolute left: 12px top: 8px display: flex align-items: center font-size: 11px font-weight: 700 color: #16333a letter-spacing: -0.4px; }
+.s-ban .t2 {position: absolute left: 12px top: 30px font-size: 9px color: #2b6a61; }
+.s-ban .more {right: 12px width: 34px; }
+body.page-shop .s-ban {left: 12px top: 126px width: 336px height: 74px background: linear-gradient(180deg, #dffcf6 0%, #a6fae5 16%, #93f8e1 50%, #78ebdc 100%) clip-path: path("M 10 0 L 186 0 L 234 35 L 326 35 A 10 10 0 0 1 336 45 L 336 64 A 10 10 0 0 1 326 74 L 10 74 A 10 10 0 0 1 0 64 L 0 10 A 10 10 0 0 1 10 0 Z"); }
