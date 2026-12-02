@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<!--
+  项目：掌上英雄联盟（掌盟）商城页 - 四级项目二
+  姓名：梁铭巨    学号：24002120401
+  文件：frontend/index.html
+  说明：按手机端掌盟「商城」页 1:1 还原，纯原生 HTML + CSS + JS。
+        设计基准宽度 375px，浏览器移动端模式下查看。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>商城 - 掌上英雄联盟 | 梁铭巨 24002120401</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 图标定义：全部内联 SVG，无第三方库 / CDN -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 24 24">
+      <path d="M5 3h4v14h10v4H5z" fill="#c8aa6e"/>
+      <path d="M13 3h6v4h-6z" fill="#3ee0d0"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 1.6l2.4 7.4 7.4 2.4-7.4 2.4L12 21.2l-2.4-7.4L2.2 11.4l7.4-2.4z"/>
+    </symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24">
+      <path d="M4 8h12l-3-3 1.4-1.4L19.8 9l-5.4 5.4L13 13l3-3H4zm16 8H8l3 3-1.4 1.4L4.2 15l5.4-5.4L11 11l-3 3h12z"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <path d="M9 3h9a3 3 0 0 1 3 3v9h-2V6a1 1 0 0 0-1-1H9zM6 7h9a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1z"/>
+    </symbol>
+    <symbol id="i-order" viewBox="0 0 24 24">
+      <path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8.5 12h9v1.8h-9zm0 4h9v1.8h-9z"/>
+    </symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24">
+      <path d="M3 3h7v2H5v5H3zm11 0h7v7h-2V5h-5zM3 14h2v5h5v2H3zm16 0h2v7h-7v-2h5z"/>
+      <path d="M9 9h6v6H9z"/>
+    </symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24">
+      <path d="M2 3h3.2l.7 3H22l-2.4 9H7.2L6.7 18H20v2H5l-.6-3-1-5L2.6 5H2zM8 20.5A1.5 1.5 0 1 1 8 23a1.5 1.5 0 0 1 0-3zm9 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/>
+    </symbol>
+    <symbol id="i-hero" viewBox="0 0 24 24">
+      <path d="M12 2c4.4 0 8 2.6 8 6v5a8 8 0 0 1-16 0V8c0-3.4 3.6-6 8-6zm0 2c-3.2 0-6 1.8-6 4v5a6 6 0 0 0 12 0V8c0-2.2-2.8-4-6-4zm-3.2 3.4h2.2L12 10l1-2.6h2.2L13 13h-2z"/>
+    </symbol>
+    <symbol id="i-skin" viewBox="0 0 24 24">
+      <path d="M4 4h16v3c0 2.6-2 6-5.2 8.3L12 22l-2.8-6.7C6 13 4 9.6 4 7zm3 2c.3 2.2 2 4.4 5 6.4C15 10.4 16.7 8.2 17 6z"/>
+    </symbol>
+    <symbol id="i-tft" viewBox="0 0 24 24">
+      <path d="M12 2l8.7 5v10L12 22 3.3 17V7zm0 2.3L5.3 8.2v7.6L12 19.7l6.7-3.9V8.2zM11 8h2v5h-2zm0 6.4h2v2h-2z"/>
+    </symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24">
+      <path d="M9.5 2A3.5 3.5 0 0 1 12 5.6 3.5 3.5 0 0 1 14.5 2 3.5 3.5 0 0 1 18 5.5c0 .6-.2 1.2-.4 1.7H21V12h-1.5v10h-15V12H3V7.2h3.4A3.5 3.5 0 0 1 6 5.5 3.5 3.5 0 0 1 9.5 2zM11 9H5v1.2h6zm2 0v1.2h6V9zm-6 3.2V20h4v-7.8zm6 0V20h4v-7.8zM9.5 4A1.5 1.5 0 0 0 8 5.5c0 .9.5 1.4 1.2 1.7H11c0-1.8-.6-3.2-1.5-3.2zm5 0c-.9 0-1.5 1.4-1.5 3.2h1.8c.7-.3 1.2-.8 1.2-1.7A1.5 1.5 0 0 0 14.5 4z"/>
+    </symbol>
+    <symbol id="i-other" viewBox="0 0 24 24">
+      <path d="M12 2l4 4-4 4-4-4zm-6 6l4 4-4 4-4-4zm12 0l4 4-4 4-4-4zm-6 6l4 4-4 4-4-4z"/>
+    </symbol>
+    <symbol id="i-merch" viewBox="0 0 24 24">
+      <path d="M12 2l9 5v10l-9 5-9-5V7zm0 2.3L5 8.2v7.6l7 3.9 7-3.9V8.2zM7.6 9.3l4.4 2.4 4.4-2.4 1 1.8-4.4 2.4V18h-2v-4.5L6.6 11z"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M12 2.6l9 7.4-1.3 1.6L18 10.4V21h-5v-6H11v6H6v-10.6l-1.7 1.2L3 10z"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5h10v2H7zm0 4h6v2H7z"/>
+    </symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24">
+      <path d="M6 7V6a6 6 0 1 1 12 0v1h3l-1.3 14H4.3L3 7zm2 0h8V6a4 4 0 1 0-8 0z"/>
+    </symbol>
+    <symbol id="i-me" viewBox="0 0 24 24">
+      <path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 10c4.4 0 8 2.7 8 6v2H4v-2c0-3.3 3.6-6 8-6z"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/>
+    </symbol>
+    <symbol id="i-down" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6 1.4 1.4L12 17.8 4.6 10.4z"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M9.2 16.6L4.6 12l-1.4 1.4 6 6 11-11-1.4-1.4z"/>
+    </symbol>
+  </svg>
+
+  <div class="app">
+
+    <!-- 状态栏 -->
+    <div class="statusbar">
+      <span class="statusbar__time">10:18</span>
+      <span class="statusbar__right">
+        <span class="statusbar__bars"><i></i><i></i><i></i><i></i></span>
+        <span class="statusbar__net">5G</span>
+        <span class="statusbar__battery">98</span>
+      </span>
+    </div>
+
+    <!-- 应用栏 -->
+    <header class="topbar">
+      <div class="topbar__left">
+        <span class="brand"><svg class="icon"><use href="#i-logo"></use></svg></span>
+        <span class="brand__chip"><svg class="icon"><use href="#i-swap"></use></svg></span>
+      </div>
+      <button class="topbar__spark" id="search-btn" type="button" aria-label="搜索">
+        <svg class="icon"><use href="#i-spark"></use></svg>
+      </button>
+    </header>
+
+    <!-- 搜索层 -->
+    <div class="search" id="search" hidden>
+      <svg class="icon search__icon"><use href="#i-spark"></use></svg>
+      <input class="search__input" id="search-input" type="search" placeholder="搜索皮肤、英雄、礼包" autocomplete="off">
+      <button class="search__cancel" id="search-cancel" type="button">取消</button>
+    </div>
+
+    <!-- ============ 商城 ============ -->
+    <section class="view is-active" data-view="商城">
+
+      <div class="account">
+        <div class="account__chip">
+          <span class="account__server">德玛西亚 网通</span>
+          <span class="account__divider"></span>
+          <span class="account__name">HANBOGEBOKI#74716</span>
+          <span class="account__copy" id="copy-btn" role="button" tabindex="0" aria-label="复制昵称"><svg class="icon"><use href="#i-copy"></use></svg></span>
+        </div>
+        <div class="account__tools">
+          <button type="button" data-tip="订单"><svg class="icon"><use href="#i-order"></use></svg></button>
+          <button type="button" data-tip="扫码"><svg class="icon"><use href="#i-scan"></use></svg></button>
+          <button type="button" class="account__cart" id="cart-btn" aria-label="购物车">
+            <svg class="icon"><use href="#i-cart"></use></svg>
+            <i class="account__badge" id="cart-badge" hidden>0</i>
+          </button>
+        </div>
+      </div>
+
+      <section class="signin" id="signin">
+        <span class="signin__clip"><span class="signin__watermark">英雄联盟 LEAGUE OF LEGENDS</span></span>
+        <div class="signin__main">
+          <p class="signin__title">
+            12月已累计签到
+            <b id="signin-days">0</b>
+            天
+            <svg class="signin__arrow"><use href="#i-down"></use></svg>
+          </p>
+          <p class="signin__sub">完成签到后展示绑定角色 | 领奖记录</p>
+        </div>
+        <img class="signin__mascot" src="images/shop-mascot.png" alt="">
+        <button class="signin__more" id="signin-toggle" type="button" aria-expanded="false">
+          <span>展开</span><svg class="signin__arrow"><use href="#i-down"></use></svg>
+        </button>
+
+        <div class="signin__panel" id="signin-panel">
+          <ul class="signin__days" id="signin-day-list"></ul>
+          <button class="signin__btn" id="signin-btn" type="button">立即签到</button>
+        </div>
+      </section>
+
+      <nav class="entries" id="entries" aria-label="商城分类">
+        <button class="entries__item" type="button" data-entry="英雄">
+          <span class="entries__icon" style="--c:#3ecfc0"><svg class="icon"><use href="#i-hero"></use></svg></span>
+          <span class="entries__label">英雄</span>
+        </button>
+        <button class="entries__item" type="button" data-entry="皮肤">
+          <span class="entries__icon" style="--c:#8ed05a"><svg class="icon"><use href="#i-skin"></use></svg></span>
+          <span class="entries__label">皮肤</span>
+        </button>
+        <button class="entries__item" type="button" data-entry="云顶">
+          <span class="entries__icon" style="--c:#8a6df0"><svg class="icon"><use href="#i-tft"></use></svg></span>
+          <span class="entries__label">云顶</span>
+        </button>
+        <button class="entries__item" type="button" data-entry="礼包">
+          <span class="entries__icon" style="--c:#f5a623"><svg class="icon"><use href="#i-gift"></use></svg></span>
+          <span class="entries__label">礼包</span>
+        </button>
+        <button class="entries__item" type="button" data-entry="其他">
+          <span class="entries__icon" style="--c:#2fbf9e"><svg class="icon"><use href="#i-other"></use></svg></span>
+          <span class="entries__label">其他</span>
+        </button>
+        <button class="entries__item" type="button" data-entry="周边">
+          <span class="entries__icon" style="--c:#4a90e2"><svg class="icon"><use href="#i-merch"></use></svg></span>
+          <span class="entries__label">周边</span>
+        </button>
+      </nav>
+
+      <div class="tabs" id="tabs" role="tablist">
+        <button class="tabs__item is-active" type="button" role="tab" data-tab="商城">商城</button>
+        <button class="tabs__item" type="button" role="tab" data-tab="活动">活动</button>
+        <button class="tabs__item" type="button" role="tab" data-tab="通行证">通行证</button>
+      </div>
+
+      <!-- 商城面板 -->
+      <section class="panel is-active" data-panel="商城">
+        <div class="skins" id="skins">
+          <button class="skins__item is-active" type="button" data-skin="0"><img src="images/shop-skin-1.jpg" alt="灵魂莲华 阿狸"></button>
+          <button class="skins__item" type="button" data-skin="1"><img src="images/shop-skin-2.jpg" alt="星之守护者 金克丝"></button>
+          <button class="skins__item" type="button" data-skin="2"><img src="images/shop-skin-3.jpg" alt="神龙尊者 李青"></button>
+          <button class="skins__item" type="button" data-skin="3"><img src="images/shop-skin-4.jpg" alt="战斗学院 盖伦"></button>
+          <button class="skins__item" type="button" data-skin="4"><img src="images/shop-skin-5.jpg" alt="甜心咖啡 布隆"></button>
+          <button class="skins__item" type="button" data-skin="5"><img src="images/shop-skin-6.jpg" alt="花仙使者 婕拉"></button>
+          <button class="skins__item" type="button" data-skin="6"><img src="images/shop-skin-7.jpg" alt="未来战士 劫"></button>
+        </div>
+
+        <section class="banner" id="banner" role="button" tabindex="0" aria-label="查看主推皮肤">
+          <img class="banner__img" src="images/shop-banner.jpg" alt="聚光灯下 自有焦点">
+        </section>
+      </section>
+
+      <!-- 活动面板 -->
+      <section class="panel" data-panel="活动">
+        <ul class="acts">
+          <li class="act" style="--a:#8a6df0;--b:#2b1b52">
+            <span class="act__tag">限时</span>
+            <h3>幸运之门·召唤</h3>
+            <p>首次仅需 3 元，有机会解锁稀有皮肤</p>
+            <button class="act__btn" type="button" data-act="幸运之门·召唤">立即参与</button>
+          </li>
+          <li class="act" style="--a:#f5a623;--b:#5a3a10">
+            <span class="act__tag">福利</span>
+            <h3>12 月初免费福利汇总</h3>
+            <p>皮肤宝箱奖励，部分活动将到期</p>
+            <button class="act__btn" type="button" data-act="12 月免费福利">查看详情</button>
+          </li>
+          <li class="act" style="--a:#3ecfc0;--b:#0d3b3a">
+            <span class="act__tag">签到</span>
+            <h3>累计签到领皮肤</h3>
+            <p>本月累计签到 7 天可得永久皮肤</p>
+            <button class="act__btn" type="button" data-act="累计签到活动">去签到</button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 通行证面板 -->
+      <section class="panel" data-panel="通行证">
+        <div class="pass">
+          <div class="pass__head">
+            <span>当前等级 <b>23</b></span>
+            <span class="pass__exp">440 / 1000</span>
+          </div>
+          <div class="pass__bar"><i style="width:44%"></i></div>
+          <ul class="pass__rewards">
+            <li><span class="pass__lv">Lv.24</span><span class="pass__box">皮肤碎片</span></li>
+            <li><span class="pass__lv">Lv.25</span><span class="pass__box">蓝色精粹 ×500</span></li>
+            <li><span class="pass__lv">Lv.26</span><span class="pass__box">表情</span></li>
+            <li><span class="pass__lv">Lv.27</span><span class="pass__box">随机皮肤</span></li>
+          </ul>
+          <button class="pass__btn" type="button" id="pass-btn">领取已解锁奖励（3）</button>
+        </div>
+      </section>
+
+      <!-- 分类面板：点击六宫格后显示 -->
+      <section class="panel" data-panel="分类">
+        <div class="panel__head">
+          <h3 class="panel__title" id="cat-title">英雄</h3>
+          <button class="panel__back" type="button" id="cat-back">返回商城</button>
+        </div>
+        <ul class="goods" id="cat-goods"></ul>
+      </section>
+    </section>
+
+    <!-- ============ 首页 ============ -->
+    <section class="view" data-view="首页">
+      <div class="simple">
+        <h2 class="simple__title">今日推荐</h2>
+        <p class="simple__sub">根据你的常用英雄生成</p>
+        <ul class="simple__list">
+          <li class="simple__card"><b>灵魂莲华 阿狸</b><span>本周热度 No.1</span></li>
+          <li class="simple__card"><b>神龙尊者 李青</b><span>打野位胜率 52.4%</span></li>
+          <li class="simple__card"><b>星之守护者 金克丝</b><span>限时 8 折</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 好友 ============ -->
+    <section class="view" data-view="好友">
+      <div class="simple">
+        <h2 class="simple__title">消息</h2>
+        <ul class="msgs">
+          <li class="msg"><span class="msg__ava" style="--a:#5ee0d0">盟</span><div><b>掌小盟 AI</b><p>检测到德玛西亚角色 HANBOGEBOKI#74716</p></div><em>昨天</em></li>
+          <li class="msg"><span class="msg__ava" style="--a:#f5a623">系</span><div><b>系统消息</b><p>恭喜你获得本局 MVP！C 翻全场</p></div><em>84</em></li>
+          <li class="msg"><span class="msg__ava" style="--a:#a06bff">活</span><div><b>活动助手</b><p>你想要的霸天零式 赛恩打折啦</p></div><em>12</em></li>
+          <li class="msg"><span class="msg__ava" style="--a:#4a90e2">时</span><div><b>英雄时刻助手</b><p>你的英雄时刻存储空间已不足</p></div><em>1</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 我的 ============ -->
+    <section class="view" data-view="我的">
+      <div class="simple">
+        <div class="me">
+          <span class="me__ava">拼</span>
+          <div><b>拼多多专业助力</b><p>关注 0 · 粉丝 3 · 获赞 0</p></div>
+        </div>
+        <ul class="records">
+          <li><b>胜利</b><span>4/19/20</span><em>6.5</em></li>
+          <li><b>胜利</b><span>13/8/33</span><em>12.5</em></li>
+          <li><b>胜利 MVP</b><span>12/13/19</span><em>11.7</em></li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 底部导航 -->
+  <nav class="tabbar" aria-label="底部导航">
+    <button class="tabbar__item" type="button" data-tab-view="首页">
+      <svg class="icon"><use href="#i-home"></use></svg><span>首页</span>
+    </button>
+    <button class="tabbar__item" type="button" data-tab-view="好友">
+      <svg class="icon"><use href="#i-chat"></use></svg><span>好友</span><i class="tabbar__badge">97</i>
+    </button>
+    <button class="tabbar__add" type="button" id="post-btn" aria-label="发布">
+      <svg class="icon"><use href="#i-plus"></use></svg>
+    </button>
+    <button class="tabbar__item is-active" type="button" data-tab-view="商城">
+      <svg class="icon"><use href="#i-shop"></use></svg><span>商城</span>
+    </button>
+    <button class="tabbar__item" type="button" data-tab-view="我的">
+      <svg class="icon"><use href="#i-me"></use></svg><span>我的</span>
+    </button>
+    <span class="tabbar__home-bar"></span>
+  </nav>
+
+  <!-- 商品详情弹窗 -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__mask" data-close="1"></div>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-label="商品详情">
+      <button class="modal__close" type="button" data-close="1" aria-label="关闭">
+        <svg class="icon"><use href="#i-close"></use></svg>
+      </button>
+      <div class="modal__pic" id="modal-pic"></div>
+      <h3 class="modal__name" id="modal-name"></h3>
+      <p class="modal__desc" id="modal-desc"></p>
+      <div class="modal__foot">
+        <span class="modal__price" id="modal-price"></span>
+        <button class="modal__buy" type="button" id="modal-buy">加入购物车</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
