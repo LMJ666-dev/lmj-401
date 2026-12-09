@@ -34,24 +34,31 @@ function lmj_clearSession() {
   localStorage.removeItem(lmj_userKey);
 }
 
-// 函数功能：统一请求后端接口、附加令牌并输出响应日志
+// 函数功能：统一请求后端接口、附加令牌并输出响应日志；失败时自动 fallback 到内置 mock 数据
 async function lmj_request(lmj_path, lmj_options) {
   var lmj_opts = lmj_options || {};
+  var lmj_method = (lmj_opts.method || 'GET').toUpperCase();
   var lmj_headers = Object.assign({ 'Content-Type': 'application/json' }, lmj_opts.headers || {});
   var lmj_token = lmj_getToken();
   if (lmj_token) lmj_headers.Authorization = 'Bearer ' + lmj_token;
   try {
     var lmj_response = await fetch(lmj_path, {
-      method: lmj_opts.method || 'GET',
+      method: lmj_method,
       headers: lmj_headers,
       body: lmj_opts.body ? JSON.stringify(lmj_opts.body) : undefined
     });
     var lmj_payload = await lmj_response.json();
-    console.log('[LMJ API]', lmj_path, lmj_payload);
+    console.log('[LMJ API]', lmj_method, lmj_path, lmj_payload);
     if (lmj_payload.code === 401) lmj_clearSession();
     return lmj_payload;
   } catch (lmj_error) {
-    console.error('[LMJ API] 请求失败', lmj_path, lmj_error);
+    // 后端不可用时自动 fallback 到内置 mock 数据，GitHub Pages / file:// 下全靠这个
+    console.warn('[LMJ API] 后端不可用，使用离线 mock 数据', lmj_path);
+    if (typeof LMJ_MOCK !== 'undefined' && LMJ_MOCK && LMJ_MOCK.route) {
+      var lmj_bodyObj = null;
+      try { lmj_bodyObj = lmj_opts.body ? (typeof lmj_opts.body === 'string' ? JSON.parse(lmj_opts.body) : lmj_opts.body) : null; } catch (e) { lmj_bodyObj = null; }
+      return LMJ_MOCK.route(lmj_path, lmj_method, lmj_bodyObj);
+    }
     return { code: -1, msg: '无法连接服务，请确认 start.bat 已启动', data: null };
   }
 }
