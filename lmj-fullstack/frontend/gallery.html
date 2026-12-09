@@ -1,0 +1,17 @@
+<!--
+  作者：梁铭巨｜学号：24002120401
+  建立时间：2026-12-09｜使用大模型：Kimi-K3.1-Pro
+  功能名称：英雄图文列表（本地原画、分类筛选、失败占位）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080d12"><title>英雄原画图鉴 · 掌上英雄联盟</title><link rel="stylesheet" href="css/main.css"></head>
+<body data-page="gallery">
+  <a class="lmj_skip" href="#lmj_main">跳到主要内容</a><header class="lmj_header" id="lmj_header"></header>
+  <main class="lmj_main" id="lmj_main">
+    <div class="lmj_wrap"><section class="lmj_page_intro"><span class="lmj_eyebrow">CHAMPION ART ARCHIVE</span><h1>英雄原画图鉴</h1><p>从色彩、构图与人物姿态，阅读英雄背后的故事。图片全部保存在本地，数据由 lmj_gallery 表实时提供。</p><div class="lmj_api_bar"><i></i><span>当前接口</span><code id="lmj_galleryApi">/api/gallery</code><a href="api/gallery" target="_blank" rel="noopener">查看原始 JSON ↗</a></div><a class="lmj_home_link" id="lmj_homeLink" href="index.html">← 返回首页</a></section></div>
+    <div class="lmj_wrap"><div class="lmj_filter_bar lmj_gallery_filter" id="lmj_galleryFilters"><button class="lmj_chip lmj_is_active" data-category="全部" type="button">全部</button></div><div class="lmj_gallery_grid" id="lmj_galleryGrid" aria-live="polite"></div></div>
+  </main>
+  <footer class="lmj_footer" id="lmj_footer"></footer><nav class="lmj_mobile_nav" id="lmj_mobileNav"></nav><button class="lmj_back_top" id="lmj_backTop" type="button" aria-label="回到顶部">↑</button><div class="lmj_toast" id="lmj_toast" role="status"></div>
+  <script src="js/api.js"></script><script src="js/common.js"></script><script src="js/gallery.js"></script>
+</body></html>

@@ -1,4 +1,4 @@
-﻿# 提示词记录 - 网页开发与设计项目
+﻿﻿# 提示词记录 - 网页开发与设计项目
 
 ---
 - **时间**: 2026-10-23
@@ -173,3 +173,45 @@
   - 任务四：倾斜视差 5 层（星空背景 depth 6 + 光晕 14 + 手机 30 + 屏幕 32），deviceorientation 用 gamma/beta，降级用鼠标模拟，accelerationIncludingGravity 阈值 18 + 1.5s 冷却，iOS 授权 Promise.all
   - 新增 lmj_space_bg.jpg 星空背景
   - 浏览器实测 tabs=4/panels=4/gCards=4/zImg 1200px 完成/bg 1200px 完成/0 error
+
+---
+
+- **时间**: 2026-12-02
+- **模型**: DeepSeek-V4.1-Flash
+- **提示词**: 我们先来做三级项目，后面四级项目就好做了，严格按照要求，不要浪费我的积分，给我一个完美的答案，同样给它建一个新模块叫三级项目（附《高级网页设计I 三级项目实验指导书》）
+- **执行结果**: 新建独立模块 lmj-lol/（掌上英雄联盟移动端全站，路径A：Node.js 20 + SQLite 真实数据库），前台 9 页 + 后台 1 页 + 自建图标字体 + 接口文档/数据库文档/提示词记录，并部署到线上、在课程首页新增「三级项目」入口。
+
+---
+
+- **时间**: 2026-12-04
+- **模型**: DeepSeek-V4.1-Flash
+- **提示词**: C:\Users\Administrator\Desktop\24002120401梁铭巨-四级项目3 补全四级项目3，并在首页加入新的端口，再把四级项目1改叫四级项目12
+- **执行结果**: 补全四级项目3（LLM 社区评论智析）：数据库由 mysql2 改为 SQLite（node-sqlite3-wasm，启动自动建表并回填测试数据），新增 services/local.js 本地规则兜底（无模型密钥时分析/对话仍可用）、backend/yuan_database.md、.gitignore，README 与前端文案同步改为 SQLite；按 FunctionWeb 部署上线（Node 20 + SQLite），课程首页「四级项目1」改名为「四级项目1、2」，并新增「四级项目3」入口卡片与页脚链接。
+
+---
+
+- **时间**: 2026-12-09
+- **模型**: Kimi-K3.1-Pro
+- **提示词**: 全栈的agents的内容大家根据三级项目的要求再加一些规则，再开始些三级项目的代码 https://spontaneous-valkyrie-4e4229.netlify.app/fullstack-init-lesson
+- **执行结果**: 已读取课程页面并在现有 lmj-lol 三级项目中补充 agents.md：新增全栈初始化、启动脚本、健康检查、数据库与接口文档追加、三级项目验收红线。新增 start.bat、/api/health、/api/db-test、/api/news、/api/gallery，新增 database.html、news.html、gallery.html 与对应 JS/CSS；新增 liang_news、liang_gallery 两张表及各 8 条测试数据，更新 README、接口/数据库/提示词文档和 SQL 导出。SQL 内存库重建成功，JavaScript 语法检查通过，8 组接口与页面集成测试全部通过。
+
+---
+
+- **时间**: 2026-12-09
+- **模型**: Kimi-K3.1-Pro
+- **提示词**: 说实话做的好差，完全没有高分作业该有的样子；已确认按课程原版重做。
+- **执行计划**: 保留旧 lmj-lol 作为历史版本，新建独立 lmj-fullstack 三级项目；严格采用 frontend/backend、Express + cors + mysql2 + dotenv、8401 端口和真实 MySQL 连接检测，统一重做视觉、完整前后台功能、SQL/接口/数据库/提示词记录，并以浏览器与接口实测验收。
+
+---
+
+- **时间**: 2026-12-09
+- **模型**: Kimi-K3.1-Pro
+- **提示词**: 完成 lmj-fullstack 最终视觉清理与实测验收（承接按课程原版重做）。
+- **执行结果**: 新版三级项目已完成。修复后台数据总览新增按钮误显示，实测文章、分类、用户新增按钮均正确；完成 390×844 和 360×800 移动端实测，优化标题换行与底部导航留白，360px 页面横向溢出为 0。最终前端审计 13 个 HTML、13 个 JS 无错误；41/41 接口测试通过，覆盖真实 MySQL 成功/失败、登录鉴权、401/403、三实体 CRUD、前台数据联动、AI 本地兜底与全部页面。保留旧版，未部署、未提交或推送 Git。
+
+---
+
+- **时间**: 2026-12-09
+- **模型**: Kimi-K3.1-Pro
+- **提示词**: 替换总网页中的三级项目，并提交到 GitHub。
+- **执行结果**: `24002120401-梁铭巨/index.html` 三处三级项目入口（侧边栏、卡片、页脚）从旧部署地址改为本地 `../lmj-fullstack/`，描述更新为 Express + MySQL 8.0.30、真实数据库检测、32 接口。`lmj-fullstack/` 根新增跳转 `index.html` 指向 `frontend/index.html`。`lmj-fullstack/backend/.env` 已被 `.gitignore` 正确忽略，不会进入仓库。待 `git add`、`commit`、`push github/master`。

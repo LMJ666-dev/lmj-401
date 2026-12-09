@@ -1,0 +1,20 @@
+<!--
+  作者：梁铭巨｜学号：24002120401
+  建立时间：2026-12-09｜使用大模型：Kimi-K3.1-Pro
+  功能名称：资讯三级详情页（动态 id、点赞、收藏、相关推荐）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080d12"><title>资讯详情 · 掌上英雄联盟</title><link rel="stylesheet" href="css/main.css"></head>
+<body data-page="list">
+  <a class="lmj_skip" href="#lmj_main">跳到主要内容</a><header class="lmj_header" id="lmj_header"></header>
+  <main class="lmj_main" id="lmj_main">
+    <section class="lmj_detail_hero" id="lmj_detailHero"><div class="lmj_wrap lmj_detail_heading"><span class="lmj_eyebrow" id="lmj_detailCategory">正在读取</span><h1 id="lmj_detailTitle">峡谷情报加载中</h1><p id="lmj_detailSummary">正在通过文章详情接口获取内容。</p><div class="lmj_news_meta" id="lmj_detailMeta"></div><a class="lmj_home_link" id="lmj_homeLink" href="index.html">← 返回首页</a></div></section>
+    <div class="lmj_wrap lmj_detail_layout">
+      <article><div class="lmj_detail_content" id="lmj_detailContent"></div><div class="lmj_detail_actions"><button class="lmj_button" id="lmj_likeButton" type="button">赞同这篇攻略 · <span id="lmj_likeCount">0</span></button><button class="lmj_button lmj_button_ghost" id="lmj_favoriteButton" type="button">收藏文章</button></div></article>
+      <aside class="lmj_detail_side"><div class="lmj_side_block"><span class="lmj_eyebrow">继续阅读</span><h3>相关情报</h3><div id="lmj_recommendList"></div></div><div class="lmj_side_block"><h3>有具体对局问题？</h3><p class="lmj_muted">把英雄、位置和遇到的问题告诉 AI 助手，获取结合站内内容的建议。</p><a class="lmj_text_link" href="ai.html">向 AI 助手提问</a></div></aside>
+    </div>
+  </main>
+  <footer class="lmj_footer" id="lmj_footer"></footer><nav class="lmj_mobile_nav" id="lmj_mobileNav"></nav><button class="lmj_back_top" id="lmj_backTop" type="button" aria-label="回到顶部">↑</button><div class="lmj_toast" id="lmj_toast" role="status"></div>
+  <script src="js/api.js"></script><script src="js/common.js"></script><script src="js/detail.js"></script>
+</body></html>

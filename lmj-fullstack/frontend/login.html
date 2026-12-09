@@ -1,0 +1,12 @@
+<!--
+  作者：梁铭巨｜学号：24002120401
+  建立时间：2026-12-09｜使用大模型：Kimi-K3.1-Pro
+  功能名称：玩家登录（验证码、表单校验、token 会话）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080d12"><title>玩家登录 · 掌上英雄联盟</title><link rel="stylesheet" href="css/main.css"></head>
+<body class="lmj_auth_page" data-page="profile">
+  <main class="lmj_auth_layout" id="lmj_main"><section class="lmj_auth_art"><div class="lmj_auth_art_copy"><span class="lmj_eyebrow">WELCOME BACK, SUMMONER</span><h1>回到你的<br>峡谷情报站。</h1><p>收藏有价值的攻略，继续上一次阅读，也可以进入后台管理完整内容。</p></div></section><section class="lmj_auth_panel"><div class="lmj_auth_box"><a class="lmj_brand" href="index.html"><svg class="lmj_logo_mark" viewBox="0 0 48 52"><path d="M24 2 44 13v26L24 50 4 39V13Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 15v21h15v-5H23V15Z" fill="currentColor"/></svg><span><b>掌上英雄联盟</b><small>RIFT NOTES</small></span></a><h2>玩家登录</h2><p>使用你的玩家账号继续。</p><form class="lmj_auth_form" id="lmj_loginForm" novalidate><div class="lmj_field"><label for="lmj_username">用户名</label><input id="lmj_username" name="username" autocomplete="username" placeholder="请输入玩家用户名" required><small class="lmj_field_error" id="lmj_usernameError"></small></div><div class="lmj_field"><label for="lmj_password">密码</label><input id="lmj_password" name="password" type="password" autocomplete="current-password" placeholder="请输入账号密码" required><small class="lmj_field_error" id="lmj_passwordError"></small></div><div class="lmj_field"><label for="lmj_captcha">图形验证码</label><div class="lmj_captcha_row"><input id="lmj_captcha" name="captcha" maxlength="4" autocomplete="off" placeholder="4 位字符" required><button class="lmj_captcha_image" id="lmj_captchaImage" type="button" title="点击刷新验证码" aria-label="点击刷新验证码">加载中</button></div><small class="lmj_field_error" id="lmj_captchaError"></small></div><button class="lmj_button" id="lmj_loginSubmit" type="submit">登录并进入站点</button></form><div class="lmj_auth_demo">本地演示：管理员 <b>admin / admin123</b><br>普通玩家 <b>player01 / 123456</b>（验证码以右侧图片为准）</div><p class="lmj_auth_switch">还没有账号？<a href="register.html">创建玩家账号</a></p><p class="lmj_auth_switch"><a id="lmj_homeLink" href="index.html">← 返回首页</a></p></div></section></main>
+  <div class="lmj_toast" id="lmj_toast" role="status"></div><script src="js/api.js"></script><script src="js/common.js"></script><script src="js/auth.js"></script>
+</body></html>

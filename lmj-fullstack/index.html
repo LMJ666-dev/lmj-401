@@ -1,0 +1,33 @@
+<!--
+  作者：梁铭巨｜学号：24002120401
+  建立时间：2026-12-09｜使用大模型：Kimi-K3.1-Pro
+  功能名称：三级项目入口跳转（由课程原版 lmj-fullstack 接管）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>掌上英雄联盟 · 三级项目</title>
+  <meta http-equiv="refresh" content="0; url=frontend/index.html">
+  <style>
+    html, body { height: 100%; margin: 0; background: #080d12; color: #edf0ec; font-family: "Microsoft YaHei", system-ui, sans-serif; }
+    body { display: grid; place-items: center; }
+    .wrap { padding: 40px 48px; border: 1px solid rgba(201,170,107,.35); text-align: center; }
+    h1 { font-family: Georgia, "Songti SC", serif; color: #ead7a7; margin: 0 0 12px; letter-spacing: .04em; }
+    p { color: #8d9ba2; margin: 0 0 24px; font-size: 13px; }
+    a { display: inline-block; padding: 10px 22px; color: #101418; background: #c9aa6b; text-decoration: none; font-weight: 700; letter-spacing: .06em; }
+    a:hover { background: #ead7a7; }
+  </style>
+  <script>
+    // 函数功能：兼容不支持 meta refresh 的浏览器，脚本兜底跳转到三级项目前台首页
+    setTimeout(function () { window.location.href = 'frontend/index.html'; }, 300);
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <h1>掌上英雄联盟 · 三级项目</h1>
+    <p>frontend/ + backend/ · Express 5 + MySQL 8.0.30 · 双击 start.bat 启动本地后端（端口 8401）</p>
+    <a href="frontend/index.html">进入项目 →</a>
+  </div>
+</body>
+</html>

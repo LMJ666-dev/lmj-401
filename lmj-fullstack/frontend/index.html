@@ -1,0 +1,93 @@
+<!--
+  作者：梁铭巨｜学号：24002120401
+  建立时间：2026-12-09｜使用大模型：Kimi-K3.1-Pro
+  功能名称：全栈站点首页（Canvas、焦点资讯、完整页面导航）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d12">
+  <meta name="description" content="梁铭巨的掌上英雄联盟三级项目：赛事资讯、英雄攻略、技术观察与完整全栈功能。">
+  <title>掌上英雄联盟 · 峡谷情报，一屏掌握</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="home">
+  <a class="lmj_skip" href="#lmj_main">跳到主要内容</a>
+  <header class="lmj_header" id="lmj_header"></header>
+  <main class="lmj_main" id="lmj_main">
+    <section class="lmj_hero">
+      <div class="lmj_hero_art" role="img" aria-label="九尾妖狐阿狸英雄原画"></div>
+      <canvas class="lmj_hero_canvas" id="lmj_heroCanvas" aria-hidden="true"></canvas>
+      <div class="lmj_hero_inner lmj_wrap">
+        <div class="lmj_hero_copy">
+          <span class="lmj_hero_season"><i></i>2026 赛季 · 峡谷情报计划</span>
+          <h1>每一场峡谷，<br>都有答案。</h1>
+          <p class="lmj_hero_desc">从版本变化到对局细节，从赛事走向到英雄技巧。这里不只聚合资讯，也把真正有用的经验讲清楚。</p>
+          <div class="lmj_hero_actions">
+            <a class="lmj_button" href="list.html">进入峡谷情报 <span>↗</span></a>
+            <a class="lmj_button lmj_button_ghost" href="ai.html">询问 AI 助手</a>
+          </div>
+        </div>
+        <div class="lmj_hero_stats" aria-label="站点实时统计">
+          <div class="lmj_hero_stat"><b id="lmj_statArticles">—</b><span>篇深度内容</span></div>
+          <div class="lmj_hero_stat"><b id="lmj_statViews">—</b><span>次情报阅读</span></div>
+          <div class="lmj_hero_stat"><b id="lmj_statUsers">—</b><span>位峡谷玩家</span></div>
+        </div>
+        <span class="lmj_hero_note">EXPLORE THE RIFT</span>
+      </div>
+    </section>
+
+    <section class="lmj_section">
+      <div class="lmj_wrap">
+        <div class="lmj_section_head"><div><span class="lmj_eyebrow">今日焦点</span><h2>先读懂版本，再开始排位</h2></div><a class="lmj_text_link" href="list.html">查看全部资讯</a></div>
+        <article class="lmj_lead_story" id="lmj_leadStory"><div class="lmj_state"><span class="lmj_state_rune">◇</span><h3>正在读取今日焦点</h3><p>正在通过 Express 接口查询 MySQL。</p></div></article>
+      </div>
+    </section>
+
+    <section class="lmj_section">
+      <div class="lmj_wrap">
+        <div class="lmj_section_head"><div><span class="lmj_eyebrow">编辑精选</span><h2>值得读完的峡谷笔记</h2></div><a class="lmj_text_link" href="search.html">搜索你关心的英雄</a></div>
+        <div class="lmj_story_grid" id="lmj_storyGrid"></div>
+      </div>
+    </section>
+
+    <section class="lmj_section">
+      <div class="lmj_wrap">
+        <div class="lmj_section_head"><div><span class="lmj_eyebrow">完整站点</span><h2>从阅读，到参与和管理</h2><p>每个入口都连接到实际页面；详情页由列表与搜索中的文章进入。</p></div></div>
+        <nav class="lmj_directory" aria-label="全部页面导航">
+          <a class="lmj_directory_row" href="list.html"><span>01</span><h3>峡谷资讯列表</h3><p>分类筛选、热度排序与真实接口分页</p><b>↗</b></a>
+          <a class="lmj_directory_row" href="news.html"><span>02</span><h3>游戏技术观察</h3><p>读取 lmj_news 表的八篇技术专题</p><b>↗</b></a>
+          <a class="lmj_directory_row" href="gallery.html"><span>03</span><h3>英雄原画图鉴</h3><p>分类浏览英雄美术，适配手机与失败占位</p><b>↗</b></a>
+          <a class="lmj_directory_row" href="search.html"><span>04</span><h3>全站搜索</h3><p>关键词防抖检索与本地搜索历史</p><b>↗</b></a>
+          <a class="lmj_directory_row" href="login.html"><span>05</span><h3>账号登录</h3><p>图形验证码、加盐校验与 token 会话</p><b>↗</b></a>
+          <a class="lmj_directory_row" href="register.html"><span>06</span><h3>创建玩家账号</h3><p>表单校验、邮箱验证与注册即登录</p><b>↗</b></a>
+          <a class="lmj_directory_row" href="profile.html"><span>07</span><h3>个人中心</h3><p>玩家资料、收藏管理与退出登录</p><b>↗</b></a>
+          <a class="lmj_directory_row" href="ai.html"><span>08</span><h3>AI 峡谷助手</h3><p>服务端大模型调用与站内检索兜底</p><b>↗</b></a>
+          <a class="lmj_directory_row" href="database.html"><span>09</span><h3>MySQL 连接实验</h3><p>正确与错误凭据的真实连接结果</p><b>↗</b></a>
+          <a class="lmj_directory_row" href="admin.html"><span>10</span><h3>内容管理后台</h3><p>三实体 CRUD、权限隔离与 Canvas 图表</p><b>↗</b></a>
+          <a class="lmj_directory_row" href="about.html"><span>11</span><h3>项目说明与验收</h3><p>技术架构、效果清单与运行方式</p><b>↗</b></a>
+        </nav>
+        <a class="lmj_home_link" id="lmj_homeLink" href="index.html">← 返回首页</a>
+      </div>
+    </section>
+
+    <section class="lmj_section">
+      <div class="lmj_wrap">
+        <div class="lmj_section_head"><div><span class="lmj_eyebrow">课程全链路</span><h2>数据不是写死在页面里的</h2><p>MySQL 数据表 → Express REST 接口 → fetch → 原生 DOM 渲染。</p></div></div>
+        <div class="lmj_lab_strip">
+          <a class="lmj_lab_item" href="database.html"><small>01 / CONNECTION</small><h3>真实连接检测</h3><p>mysql2 验证账号密码，成功返回版本，失败返回真实错误。</p></a>
+          <a class="lmj_lab_item" href="news.html"><small>02 / TECH NEWS</small><h3>科技新闻列表</h3><p>八篇游戏技术观察，按发布时间倒序读取并展示接口地址。</p></a>
+          <a class="lmj_lab_item" href="gallery.html"><small>03 / GALLERY</small><h3>英雄图文列表</h3><p>独立数据表、分类筛选、本地原画和加载失败渐变占位。</p></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="lmj_footer" id="lmj_footer"></footer>
+  <nav class="lmj_mobile_nav" id="lmj_mobileNav" aria-label="移动端导航"></nav>
+  <button class="lmj_back_top" id="lmj_backTop" type="button" aria-label="回到顶部">↑</button>
+  <div class="lmj_toast" id="lmj_toast" role="status" aria-live="polite"></div>
+  <script src="js/api.js"></script><script src="js/common.js"></script><script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!--
+  作者：梁铭巨｜学号：24002120401
+  建立时间：2026-12-09｜使用大模型：Kimi-K3.1-Pro
+  功能名称：全站搜索（防抖、历史记录、结果分页）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080d12"><title>全站搜索 · 掌上英雄联盟</title><link rel="stylesheet" href="css/main.css"></head>
+<body data-page="search">
+  <a class="lmj_skip" href="#lmj_main">跳到主要内容</a><header class="lmj_header" id="lmj_header"></header>
+  <main class="lmj_main" id="lmj_main"><div class="lmj_wrap"><section class="lmj_page_intro"><span class="lmj_eyebrow">SEARCH THE RIFT</span><h1>你想了解什么？</h1><p>试试英雄名、位置或战术关键词，例如“阿狸”“打野节奏”“辅助游走”。</p><a class="lmj_home_link" id="lmj_homeLink" href="index.html">← 返回首页</a></section><section class="lmj_section"><div class="lmj_search_hero"><div class="lmj_field lmj_search_input"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><label class="lmj_skip" for="lmj_searchInput">搜索关键词</label><input id="lmj_searchInput" type="search" placeholder="搜索英雄、位置、版本或战术" autocomplete="off"></div><div class="lmj_search_suggestions" id="lmj_searchSuggestions"><button type="button">打野节奏</button><button type="button">辅助游走</button><button type="button">阿狸</button><button type="button">团战</button></div></div><div class="lmj_search_summary" id="lmj_searchSummary">输入关键词后，将实时检索标题、摘要与正文。</div><div class="lmj_article_list" id="lmj_searchResults"></div><nav class="lmj_pagination" id="lmj_searchPagination" hidden><button id="lmj_prevPage" type="button">上一页</button><span id="lmj_pageInfo"></span><button id="lmj_nextPage" type="button">下一页</button></nav></section></div></main>
+  <footer class="lmj_footer" id="lmj_footer"></footer><nav class="lmj_mobile_nav" id="lmj_mobileNav"></nav><button class="lmj_back_top" id="lmj_backTop" type="button" aria-label="回到顶部">↑</button><div class="lmj_toast" id="lmj_toast" role="status"></div>
+  <script src="js/api.js"></script><script src="js/common.js"></script><script src="js/search.js"></script>
+</body></html>

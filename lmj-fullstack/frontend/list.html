@@ -1,0 +1,25 @@
+<!--
+  作者：梁铭巨｜学号：24002120401
+  建立时间：2026-12-09｜使用大模型：Kimi-K3.1-Pro
+  功能名称：峡谷资讯列表（分类、排序、分页）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080d12"><title>峡谷资讯 · 掌上英雄联盟</title><link rel="stylesheet" href="css/main.css"></head>
+<body data-page="list">
+  <a class="lmj_skip" href="#lmj_main">跳到主要内容</a><header class="lmj_header" id="lmj_header"></header>
+  <main class="lmj_main" id="lmj_main">
+    <div class="lmj_wrap"><section class="lmj_page_intro"><span class="lmj_eyebrow">RIFT INTELLIGENCE</span><h1>峡谷资讯</h1><p>版本机制、位置思路、英雄细节与赛事复盘。用分类和排序，找到此刻真正有用的内容。</p><a class="lmj_home_link" id="lmj_homeLink" href="index.html">← 返回首页</a></section></div>
+    <div class="lmj_wrap lmj_list_layout">
+      <section aria-label="资讯列表">
+        <div class="lmj_filter_bar" id="lmj_categoryFilters"><button class="lmj_chip lmj_is_active" data-category="0" type="button">全部</button></div>
+        <div class="lmj_filter_bar"><span class="lmj_muted">排序方式</span><div class="lmj_sort_group" id="lmj_sortFilters"><button class="lmj_chip lmj_is_active" data-sort="new" type="button">最新发布</button><button class="lmj_chip" data-sort="hot" type="button">最多阅读</button><button class="lmj_chip" data-sort="like" type="button">最多点赞</button></div></div>
+        <div class="lmj_article_list" id="lmj_articleList" aria-live="polite"></div>
+        <nav class="lmj_pagination" aria-label="资讯分页"><button id="lmj_prevPage" type="button">上一页</button><span id="lmj_pageInfo">第 1 页</span><button id="lmj_nextPage" type="button">下一页</button></nav>
+      </section>
+      <aside class="lmj_sidebar" aria-label="热门内容"><div class="lmj_side_block"><span class="lmj_eyebrow"> trending </span><h3>本周热读</h3><div id="lmj_hotList"></div></div><div class="lmj_side_block"><h3>找不到内容？</h3><p class="lmj_muted">输入英雄、位置或战术关键词，直接检索标题、摘要和正文。</p><a class="lmj_button lmj_button_ghost" href="search.html">打开全站搜索</a></div></aside>
+    </div>
+  </main>
+  <footer class="lmj_footer" id="lmj_footer"></footer><nav class="lmj_mobile_nav" id="lmj_mobileNav"></nav><button class="lmj_back_top" id="lmj_backTop" type="button" aria-label="回到顶部">↑</button><div class="lmj_toast" id="lmj_toast" role="status"></div>
+  <script src="js/api.js"></script><script src="js/common.js"></script><script src="js/list.js"></script>
+</body></html>

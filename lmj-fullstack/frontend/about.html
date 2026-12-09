@@ -1,0 +1,14 @@
+<!--
+  作者：梁铭巨｜学号：24002120401
+  建立时间：2026-12-09｜使用大模型：Kimi-K3.1-Pro
+  功能名称：项目架构、功能清单与课程验收说明
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080d12"><title>项目说明 · 掌上英雄联盟</title><link rel="stylesheet" href="css/main.css"></head>
+<body data-page="about">
+  <a class="lmj_skip" href="#lmj_main">跳到主要内容</a><header class="lmj_header" id="lmj_header"></header>
+  <main class="lmj_main" id="lmj_main"><div class="lmj_wrap"><section class="lmj_page_intro"><span class="lmj_eyebrow">PROJECT DOCUMENTATION</span><h1>一个完整作品，<br>而不只是页面集合。</h1><p>梁铭巨 · 24002120401 · 高级网页设计 I 三级项目。以“掌上英雄联盟”为产品原型，完成从数据建模到前台体验、后台管理的完整闭环。</p><a class="lmj_home_link" id="lmj_homeLink" href="index.html">← 返回首页</a></section><div class="lmj_about_grid"><section><span class="lmj_eyebrow">技术架构</span><h2>数据链路清晰，每一层都可验证。</h2><p>浏览器通过 fetch 调用 Express RESTful API；后端以 mysql2 参数化查询访问 MySQL，统一返回 code、msg、data。frontend 与 backend 分离，静态资源由 express.static 托管。</p><p>登录密码使用 PBKDF2-SHA256 加独立盐存储，图形验证码一次性使用。后台接口区分 401 未登录与 403 权限不足，所有写操作均检查数据库影响行数。</p><dl class="lmj_spec_list"><div><dt>服务端口</dt><dd>8401（学号末三位 401）</dd></div><div><dt>前端</dt><dd>原生 HTML / CSS / JavaScript</dd></div><div><dt>后端</dt><dd>Node.js 24+ / Express / CORS</dd></div><div><dt>数据库</dt><dd>MySQL / mysql2 / dotenv</dd></div><div><dt>业务表</dt><dd>文章、分类、用户、新闻、图文、收藏</dd></div><div><dt>响应格式</dt><dd>{ code, msg, data }</dd></div></dl></section><section><span class="lmj_eyebrow">交互与动画</span><h2>效果服务功能，而不是堆砌。</h2><p>首页 Canvas 粒子连线、后台 Canvas 数据图、轮播与触摸切换、分类选项卡、搜索防抖、滚动监听、本地历史、完整表单校验、接口分页与后台弹窗共同组成立即可操作的体验。</p><dl class="lmj_spec_list"><div><dt>真实数据</dt><dd>新闻、图文与文章刷新即重新查询数据库</dd></div><div><dt>连接检测</dt><dd>正确密码显示版本，错误密码显示真实失败</dd></div><div><dt>响应式</dt><dd>桌面网格、窄屏折叠导航、移动端底部标签</dd></div><div><dt>资源策略</dt><dd>原画、自建图标字体、样式、脚本全部本地加载，无 CDN</dd></div><div><dt>AI 降级</dt><dd>无密钥时站内检索，并在回答中明确标注</dd></div><div><dt>可访问性</dt><dd>键盘焦点、语义标签、减少动画偏好支持</dd></div></dl><div class="lmj_hero_actions" style="margin-top:30px"><a class="lmj_button" href="database.html">开始课程验收</a><a class="lmj_button lmj_button_ghost" href="admin.html">查看管理后台</a></div></section></div></div></main>
+  <footer class="lmj_footer" id="lmj_footer"></footer><nav class="lmj_mobile_nav" id="lmj_mobileNav"></nav><button class="lmj_back_top" id="lmj_backTop" type="button" aria-label="回到顶部">↑</button><div class="lmj_toast" id="lmj_toast" role="status"></div>
+  <script src="js/api.js"></script><script src="js/common.js"></script>
+</body></html>

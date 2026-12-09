@@ -1,0 +1,23 @@
+<!--
+  作者：梁铭巨｜学号：24002120401
+  建立时间：2026-12-09｜使用大模型：Kimi-K3.1-Pro
+  功能名称：MySQL 数据库真实连接检测（成功与失败反馈）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080d12"><title>MySQL 连接检测 · 掌上英雄联盟</title><link rel="stylesheet" href="css/main.css"></head>
+<body data-page="database">
+  <a class="lmj_skip" href="#lmj_main">跳到主要内容</a><header class="lmj_header" id="lmj_header"></header>
+  <main class="lmj_main" id="lmj_main">
+    <div class="lmj_wrap"><section class="lmj_page_intro"><span class="lmj_eyebrow">FULLSTACK CHECKPOINT</span><h1>MySQL 连接检测</h1><p>输入本机数据库凭据，后端会创建一次真实的 mysql2 连接。正确与错误密码会得到不同结果，凭据不会返回前端或被记录。</p><div class="lmj_api_bar"><i></i><span>当前接口</span><code>POST /api/db-test</code><a href="api/health" target="_blank" rel="noopener">查看服务健康状态 ↗</a></div><a class="lmj_home_link" id="lmj_homeLink" href="index.html">← 返回首页</a></section></div>
+    <div class="lmj_wrap lmj_database_layout">
+      <section class="lmj_database_panel"><h2>测试本机连接</h2><p>密码留空时使用服务端 backend/.env 中的配置；输入任意非空密码则测试本次输入。</p><div class="lmj_connection_flow" aria-label="数据库连接链路"><div><b>检测页面</b><small>database.html</small></div><span>→</span><div><b>Express</b><small>POST /api/db-test</small></div><span>→</span><div><b>MySQL</b><small>SELECT VERSION()</small></div></div>
+        <form id="lmj_dbForm" novalidate><div class="lmj_form_grid"><div class="lmj_field"><label for="lmj_dbUser">数据库用户名</label><input id="lmj_dbUser" name="username" value="root" autocomplete="username" required><small>课程默认用户名 root</small></div><div class="lmj_field"><label for="lmj_dbPassword">数据库密码</label><input id="lmj_dbPassword" name="password" type="password" placeholder="留空则读取 backend/.env" autocomplete="current-password"><small>不会保存，也不会出现在日志中</small></div></div><button class="lmj_button" id="lmj_dbSubmit" type="submit">开始真实连接</button></form>
+        <div class="lmj_db_result" id="lmj_dbResult" role="status" aria-live="polite"></div>
+      </section>
+      <aside class="lmj_database_notes"><div class="lmj_note_block"><h3>成功应该看到什么？</h3><p>绿色结果框显示 <code>SELECT VERSION()</code> 返回的 MySQL 版本、数据库名与数据表数量。</p></div><div class="lmj_note_block"><h3>如何验证不是假连接？</h3><p>故意输入错误密码。红色结果框会显示 MySQL 返回的 <code>Access denied</code> 等真实错误。</p></div><div class="lmj_note_block"><h3>凭据放在哪里？</h3><p>默认凭据只存在被 Git 忽略的 <code>backend/.env</code>。前端和 AGENTS.md 不包含真实密码。</p></div></aside>
+    </div>
+  </main>
+  <footer class="lmj_footer" id="lmj_footer"></footer><nav class="lmj_mobile_nav" id="lmj_mobileNav"></nav><button class="lmj_back_top" id="lmj_backTop" type="button" aria-label="回到顶部">↑</button><div class="lmj_toast" id="lmj_toast" role="status"></div>
+  <script src="js/api.js"></script><script src="js/common.js"></script><script src="js/database.js"></script>
+</body></html>
