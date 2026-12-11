@@ -15,14 +15,94 @@ async function lmj_api(lmj_path, lmj_options = {}) {
   if (lmj_token) {
     lmj_headers.Authorization = 'Bearer ' + lmj_token;
   }
-  const lmj_res = await fetch(LMJ_API_BASE + lmj_path, { ...lmj_options, headers: lmj_headers });
-  const lmj_json = await lmj_res.json();
-  if (!lmj_res.ok || lmj_json.code !== 0) {
-    const lmj_error = new Error(lmj_json.msg || ('请求失败：' + lmj_res.status));
-    lmj_error.code = lmj_json.code;
+  try {
+    const lmj_res = await fetch(LMJ_API_BASE + lmj_path, { ...lmj_options, headers: lmj_headers });
+    const lmj_json = await lmj_res.json();
+    if (!lmj_res.ok || lmj_json.code !== 0) {
+      const lmj_error = new Error(lmj_json.msg || ('请求失败：' + lmj_res.status));
+      lmj_error.code = lmj_json.code;
+      throw lmj_error;
+    }
+    return lmj_json.data;
+  } catch (lmj_error) {
+    // 函数功能：后端不可达（如 GitHub Pages 静态预览）时改用内置静态数据渲染
+    const lmj_fallback = lmj_readFallback(lmj_path, lmj_options);
+    if (lmj_fallback !== undefined) {
+      return lmj_fallback;
+    }
     throw lmj_error;
   }
-  return lmj_json.data;
+}
+
+// 函数功能：从 fallback-data.js 的内置数据中匹配接口并返回兜底结果
+function lmj_readFallback(lmj_path, lmj_options = {}) {
+  const lmj_db = window.LMJ_FALLBACK;
+  if (!lmj_db) {
+    return undefined;
+  }
+  if ((lmj_options.method || 'GET').toUpperCase() !== 'GET') {
+    if (lmj_path === '/api/ai/chat') {
+      return {
+        reply: '当前是 GitHub Pages 静态预览，AI 对话需在本地启动 backend 服务（端口 8401）后使用。你可以先浏览发现、国服榜、电竞、好友、商城与我的等页面。',
+        fallback: true
+      };
+    }
+    return undefined;
+  }
+  const lmj_cut = lmj_path.indexOf('?');
+  const lmj_route = lmj_cut === -1 ? lmj_path : lmj_path.slice(0, lmj_cut);
+  const lmj_params = new URLSearchParams(lmj_cut === -1 ? '' : lmj_path.slice(lmj_cut + 1));
+  if (lmj_route === '/api/banners') { return lmj_db.banners; }
+  if (lmj_route === '/api/matches') { return lmj_db.matches; }
+  if (lmj_route === '/api/messages/list') { return lmj_db.messages; }
+  if (lmj_route === '/api/friends/list') { return lmj_db.friends; }
+  if (lmj_route === '/api/categories/list') { return lmj_db.categories; }
+  if (lmj_route === '/api/news') { return lmj_db.news; }
+  if (lmj_route === '/api/gallery') { return lmj_db.gallery; }
+  if (lmj_route === '/api/site/overview') { return lmj_db.overview; }
+  if (lmj_route === '/api/articles/recommend') { return lmj_db.recommend; }
+  if (lmj_route === '/api/runes/rank') {
+    return lmj_db.runes[lmj_params.get('tier') || '综合'] || lmj_db.runes['综合'];
+  }
+  if (lmj_route === '/api/esports/list') {
+    const lmj_type = lmj_params.get('type');
+    return lmj_type ? lmj_db.esports.filter((lmj_i) => lmj_i.type === lmj_type) : lmj_db.esports;
+  }
+  if (lmj_route === '/api/shop/list') {
+    const lmj_category = lmj_params.get('category');
+    return lmj_category ? lmj_db.shop.filter((lmj_i) => lmj_i.category === lmj_category) : lmj_db.shop;
+  }
+  if (lmj_route === '/api/profile/dynamics') {
+    const lmj_type = lmj_params.get('type');
+    return lmj_type ? lmj_db.dynamics.filter((lmj_i) => lmj_i.type === lmj_type) : lmj_db.dynamics;
+  }
+  if (lmj_route === '/api/profile/data') {
+    return lmj_db.profileData[lmj_params.get('key')] || null;
+  }
+  if (lmj_route === '/api/articles/detail') {
+    const lmj_id = Number(lmj_params.get('id'));
+    return lmj_db.articles.find((lmj_a) => lmj_a.id === lmj_id) || null;
+  }
+  if (lmj_route === '/api/articles/list') {
+    const lmj_page = Number(lmj_params.get('page')) || 1;
+    const lmj_size = Number(lmj_params.get('size')) || 6;
+    const lmj_start = (lmj_page - 1) * lmj_size;
+    return {
+      total: lmj_db.articles.length,
+      page: lmj_page,
+      size: lmj_size,
+      list: lmj_db.articles.slice(lmj_start, lmj_start + lmj_size)
+    };
+  }
+  if (lmj_route === '/api/articles/search') {
+    const lmj_keyword = (lmj_params.get('keyword') || '').toLowerCase();
+    const lmj_size = Number(lmj_params.get('size')) || 12;
+    const lmj_list = lmj_db.articles.filter((lmj_a) => (
+      (lmj_a.title + lmj_a.summary + lmj_a.author + lmj_a.categoryName).toLowerCase().indexOf(lmj_keyword) > -1
+    )).slice(0, lmj_size);
+    return { total: lmj_list.length, page: 1, size: lmj_size, list: lmj_list };
+  }
+  return undefined;
 }
 
 // 函数功能：读取页面 URL 查询参数
