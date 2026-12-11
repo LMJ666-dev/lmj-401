@@ -1387,6 +1387,13 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, .45);
 }
 
+.lmj_profile_avatar.is_empty {
+  display: block;
+  background: rgba(255, 255, 255, .07);
+  border-color: rgba(255, 255, 255, .4);
+  box-shadow: none;
+}
+
 .lmj_profile_stats {
   display: flex;
   gap: 16px;

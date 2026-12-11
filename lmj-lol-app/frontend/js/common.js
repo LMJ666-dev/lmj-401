@@ -272,14 +272,16 @@ function lmj_renderProfileHead(lmj_targetId = 'lmj_profile_head') {
     return;
   }
   const lmj_user = lmj_getUser();
-  const lmj_name = lmj_user ? lmj_user.username : '点击登录';
+  const lmj_name = lmj_user ? '梁铭巨' : '点击登录';
   lmj_node.innerHTML = `
     <img class="lmj_profile_bg" src="images/lmj_profile_bg.jpg" alt="背景">
     <i class="lmj_profile_mask"></i>
     <span class="lmj_profile_more">···</span>
     <div class="lmj_profile_info">
       <div class="lmj_profile_line1">
-        <img class="lmj_profile_avatar" src="images/lmj_avatar_me.jpg" alt="头像">
+        ${lmj_user
+          ? '<img class="lmj_profile_avatar" src="images/lmj_avatar_liangmingju.jpg" alt="头像">'
+          : '<span class="lmj_profile_avatar is_empty" aria-hidden="true"></span>'}
         <div class="lmj_profile_stats">
           <span><b>0</b>关注</span>
           <span><b>3</b>粉丝</span>
