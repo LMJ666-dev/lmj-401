@@ -41,10 +41,13 @@ async function lmj_initBanner() {
     <a class="lmj_banner_item" href="${lmj_b.link}">
       <img src="${lmj_b.image}" alt="${lmj_b.title}">
       <img class="lmj_banner_logo" src="images/logo.png" alt="LOL">
+      <span class="lmj_banner_age">16+</span>
       <div class="lmj_banner_info">
-        <h2>${lmj_b.title}</h2>
-        <p>${lmj_b.subtitle}</p>
-        <span class="lmj_banner_btn">${lmj_b.buttonText}</span>
+        <p class="lmj_banner_kicker">${lmj_b.subtitle}</p>
+        <div class="lmj_banner_line">
+          <h2>${lmj_b.title}</h2>
+          <span class="lmj_banner_btn"><i class="lmj_banner_play">&#9654;</i>${lmj_b.buttonText}</span>
+        </div>
       </div>
     </a>
   `).join('');
@@ -143,7 +146,8 @@ async function lmj_initMatches() {
 async function lmj_initFeed() {
   const lmj_feed = document.getElementById('lmj_feed');
   try {
-    const lmj_articles = await lmj_api('/api/articles/list?page=1&size=6');
+    const lmj_page = await lmj_api('/api/articles/list?page=1&size=6');
+    const lmj_articles = lmj_page.list || [];
     const lmj_left = [];
     const lmj_right = [];
     lmj_articles.forEach((lmj_a, lmj_i) => {

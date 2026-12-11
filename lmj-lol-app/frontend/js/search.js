@@ -17,7 +17,8 @@ async function lmj_runSearch(lmj_keyword) {
   }
   lmj_box.innerHTML = '<p class="lmj_loading">搜索中</p>';
   try {
-    const lmj_list = await lmj_api('/api/articles/search?keyword=' + encodeURIComponent(lmj_keyword) + '&size=12');
+    const lmj_page = await lmj_api('/api/articles/search?keyword=' + encodeURIComponent(lmj_keyword) + '&size=12');
+    const lmj_list = lmj_page.list || [];
     if (lmj_list.length === 0) {
       lmj_box.innerHTML = '<div class="lmj_empty"><img src="images/mascot.png" alt="无结果"><p>没有找到相关内容，换个关键词试试</p></div>';
       return;
