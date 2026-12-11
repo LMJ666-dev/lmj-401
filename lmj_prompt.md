@@ -243,3 +243,10 @@
 - **模型**: DeepSeek-V4.1-Flash
 - **提示词**: https://lmj666-dev.github.io/lmj-401/ 替换网页中三级项目里的内容，并提交到github上
 - **执行结果**: 明确为「让线上页面无后端也能显示内容」后，新增 frontend/js/fallback-data.js（脚本抓取本地接口生成 30KB 静态数据：16 篇文章含正文、4 档符文榜、电竞 9 条、消息 8、好友 9、商城 12、动态 9、我的板块 8 组 JSON、轮播 8、赛程 8）；common.js 的 lmj_api 增加失败兜底 lmj_readFallback（支持列表分页、关键词搜索、分类/档位/类型筛选与详情按 id 查找，AI 对话给出静态提示）；19 个页面在 common.js 前注入该脚本。停掉 8401 后端用 8088 静态服务逐页验证：19 页均无「加载失败」、0 破图，资产页点券 330/精萃 118428/英雄 173/173、详情页正文、搜索「版本」返回结果均正常。验证后恢复后端。
+
+---
+
+- **时间**: 2026-12-11
+- **模型**: DeepSeek-V4.1-Flash
+- **提示词**: 好的，提交到 GitHub（在完成 Trae 部署后）
+- **执行结果**: 通过 trae-deploy 将 lmj-lol-app/frontend 以 function-web 方式部署（113 个文件、8.2MB，所有人可见），线上地址 https://37p1ao0mmd11mj4q2c8.traesite.cn ，部署 ID dep_6b1b7964e43883a07ea587f7，状态成功；README 增加「在线演示」章节记录 Trae 部署与 GitHub Pages 两个入口，并提交推送。

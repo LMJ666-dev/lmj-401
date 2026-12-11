@@ -54,6 +54,14 @@ lmj-lol-app/
    也可用 `database.sql` 手动导入：`mysql -uroot -p < database.sql`。
 3. 浏览器打开 `http://127.0.0.1:8401/index.html`（后端同端口托管前端）。
 
+## 在线演示
+
+- Trae 部署（任何人可访问）：https://37p1ao0mmd11mj4q2c8.traesite.cn
+- GitHub Pages：https://lmj666-dev.github.io/lmj-401/lmj-lol-app/frontend/index.html
+- 首页直达：https://37p1ao0mmd11mj4q2c8.traesite.cn/index.html
+
+线上是纯静态版本：后端不可达时，页面自动改用 `frontend/js/fallback-data.js` 的内置数据渲染，因此无需启动 MySQL 也能浏览全部页面；登录、后台管理与写操作需在本地启动 `backend` 后体验。
+
 ## 演示账号
 
 | 账号 | 密码 | 权限 |
