@@ -272,7 +272,7 @@ function lmj_renderProfileHead(lmj_targetId = 'lmj_profile_head') {
     return;
   }
   const lmj_user = lmj_getUser();
-  const lmj_name = lmj_user ? lmj_user.username : '拼多多专业助力';
+  const lmj_name = lmj_user ? lmj_user.username : '点击登录';
   lmj_node.innerHTML = `
     <img class="lmj_profile_bg" src="images/lmj_profile_bg.jpg" alt="背景">
     <i class="lmj_profile_mask"></i>
@@ -285,6 +285,9 @@ function lmj_renderProfileHead(lmj_targetId = 'lmj_profile_head') {
           <span><b>3</b>粉丝</span>
           <span><b>0</b>获赞</span>
         </div>
+        ${lmj_user
+          ? '<button type="button" class="lmj_profile_auth" id="lmj_profile_auth">退出登录</button>'
+          : '<a class="lmj_profile_auth" href="login.html">登录 / 注册</a>'}
       </div>
       <div class="lmj_profile_name">
         ${lmj_name}
@@ -300,6 +303,13 @@ function lmj_renderProfileHead(lmj_targetId = 'lmj_profile_head') {
       </div>
     </div>
   `;
+  const lmj_logoutBtn = document.getElementById('lmj_profile_auth');
+  if (lmj_logoutBtn) {
+    lmj_logoutBtn.addEventListener('click', () => {
+      lmj_logout();
+      location.href = 'login.html';
+    });
+  }
   lmj_bindImageFallback(lmj_node);
 }
 
@@ -397,4 +407,20 @@ function lmj_closePublish() {
 // 函数功能：页面加载完成后统一绑定图片兜底
 document.addEventListener('DOMContentLoaded', () => {
   lmj_bindImageFallback(document);
+  lmj_guardAppRole();
 });
+
+// 函数功能：App 页面角色守卫，管理员账号不允许浏览前台页面
+function lmj_guardAppRole() {
+  const lmj_page = location.pathname.split('/').pop() || 'index.html';
+  if (['login.html', 'register.html', 'admin.html', 'database.html'].indexOf(lmj_page) > -1) {
+    return;
+  }
+  const lmj_user = lmj_getUser();
+  if (lmj_user && lmj_user.role === 'admin') {
+    lmj_toast('管理员账号仅可访问数据后台');
+    setTimeout(() => {
+      location.replace('admin.html');
+    }, 700);
+  }
+}

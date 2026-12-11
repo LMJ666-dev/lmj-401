@@ -1976,6 +1976,46 @@
   margin-top: 6px;
 }
 
+.lmj_auth_roles {
+  display: flex;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 4px;
+  background: var(--lmj-card);
+  border: 1px solid #262e36;
+  border-radius: 12px;
+}
+
+.lmj_auth_role {
+  flex: 1;
+  padding: 9px 0;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  color: var(--lmj-text-3);
+  font-size: .82rem;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.lmj_auth_role.is_active {
+  background: linear-gradient(135deg, rgba(46, 230, 200, .24), rgba(46, 230, 200, .06));
+  color: var(--lmj-accent);
+  font-weight: 700;
+}
+
+.lmj_profile_auth {
+  margin-left: auto;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(46, 230, 200, .5);
+  background: rgba(11, 14, 17, .45);
+  color: var(--lmj-accent);
+  font-size: .7rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
 .lmj_auth_form {
   margin-top: 30px;
   display: flex;

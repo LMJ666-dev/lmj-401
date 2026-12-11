@@ -12,14 +12,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>登录 - 掌上英雄联盟复刻</title>
   <link rel="icon" href="images/favicon.png">
-  <link rel="stylesheet" href="css/main.css?v=20261211">
-  <link rel="stylesheet" href="css/pages.css?v=20261211">
+  <link rel="stylesheet" href="css/main.css?v=20261212">
+  <link rel="stylesheet" href="css/pages.css?v=20261212">
 </head>
 <body>
   <div class="lmj_auth_page">
     <a id="lmj_homeLink" href="index.html" title="返回首页"><img class="lmj_auth_logo" src="images/logo.png" alt="LOL"></a>
-    <h1 class="lmj_auth_title">欢迎回来</h1>
-    <p class="lmj_auth_sub">登录掌上英雄联盟，开启峡谷之旅</p>
+    <h1 class="lmj_auth_title" id="lmj_login_title">欢迎回来</h1>
+    <p class="lmj_auth_sub" id="lmj_login_sub">登录掌上英雄联盟，开启峡谷之旅</p>
+    <div class="lmj_auth_roles" id="lmj_login_roles">
+      <button type="button" class="lmj_auth_role is_active" data-role="user">用户登录</button>
+      <button type="button" class="lmj_auth_role" data-role="admin">管理员登录</button>
+    </div>
     <form id="lmj_login_form" class="lmj_auth_form">
       <label class="lmj_auth_field">
         <i class="lmj_icon">&#xe603;</i>
@@ -37,11 +41,11 @@
       <p id="lmj_login_error" class="lmj_auth_error"></p>
       <button id="lmj_login_submit" class="lmj_auth_submit" type="submit">登 录</button>
     </form>
-    <p class="lmj_auth_switch">还没有账号？<a href="register.html">立即注册</a> · <a href="index.html">随便逛逛</a></p>
-    <div class="lmj_auth_tip">体验账号：player01 / 123456（管理员 admin / admin123）。密码经 PBKDF2 加盐哈希存储，登录后保持会话 24 小时。</div>
+    <p class="lmj_auth_switch" id="lmj_login_switch">还没有账号？<a href="register.html">立即注册</a> · <a href="index.html">随便逛逛</a></p>
+    <div class="lmj_auth_tip">用户账号 player01 / 123456，登录后进入 App 页面；管理员账号 admin / admin123，登录后进入数据后台。两种身份互不通用。</div>
   </div>
-  <script src="js/fallback-data.js?v=20261211"></script>
-  <script src="js/common.js?v=20261211"></script>
-  <script src="js/login.js?v=20261211"></script>
+  <script src="js/fallback-data.js?v=20261212"></script>
+  <script src="js/common.js?v=20261212"></script>
+  <script src="js/login.js?v=20261212"></script>
 </body>
 </html>
