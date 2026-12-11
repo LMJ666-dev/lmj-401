@@ -1,0 +1,46 @@
+<!--
+  作者：梁铭巨
+  学号：24002120401
+  时间：2026-12-11
+  大模型：GLM-5.3-Flash
+  功能名称：登录页 — 图形验证码与登录态保持（掌上英雄联盟 1:1 复刻）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>登录 - 掌上英雄联盟复刻</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="lmj_auth_page">
+    <a id="lmj_homeLink" href="index.html" title="返回首页"><img class="lmj_auth_logo" src="images/logo.png" alt="LOL"></a>
+    <h1 class="lmj_auth_title">欢迎回来</h1>
+    <p class="lmj_auth_sub">登录掌上英雄联盟，开启峡谷之旅</p>
+    <form id="lmj_login_form" class="lmj_auth_form">
+      <label class="lmj_auth_field">
+        <i class="lmj_icon">&#xe603;</i>
+        <input id="lmj_login_username" type="text" placeholder="用户名" maxlength="30" autocomplete="username">
+      </label>
+      <label class="lmj_auth_field">
+        <i class="lmj_icon">&#xe60b;</i>
+        <input id="lmj_login_password" type="password" placeholder="密码" maxlength="40" autocomplete="current-password">
+      </label>
+      <label class="lmj_auth_field">
+        <i class="lmj_icon">&#xe602;</i>
+        <input id="lmj_login_captcha" type="text" placeholder="图形验证码" maxlength="4" autocomplete="off">
+        <span id="lmj_captcha_slot"></span>
+      </label>
+      <p id="lmj_login_error" class="lmj_auth_error"></p>
+      <button id="lmj_login_submit" class="lmj_auth_submit" type="submit">登 录</button>
+    </form>
+    <p class="lmj_auth_switch">还没有账号？<a href="register.html">立即注册</a> · <a href="index.html">随便逛逛</a></p>
+    <div class="lmj_auth_tip">体验账号：player01 / 123456（管理员 admin / admin123）。密码经 PBKDF2 加盐哈希存储，登录后保持会话 24 小时。</div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

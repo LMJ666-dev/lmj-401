@@ -1,0 +1,39 @@
+<!--
+  作者：梁铭巨
+  学号：24002120401
+  时间：2026-12-11
+  大模型：GLM-5.3-Flash
+  功能名称：数据库检测页 — 真实 MySQL 连接检测（掌上英雄联盟 1:1 复刻）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>数据库检测 - 掌上英雄联盟复刻</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="lmj_rolebar" class="lmj_rolebar"></header>
+  <main class="lmj_db_page">
+    <section class="lmj_db_panel">
+      <h2><i class="lmj_icon" style="color:var(--lmj-accent);">&#xe60e;</i>MySQL 数据库连接状态</h2>
+      <div id="lmj_db_state" class="lmj_db_state">正在检测数据库连接…</div>
+      <ul id="lmj_db_fields" class="lmj_db_fields"></ul>
+      <div class="lmj_db_test">
+        <input id="lmj_db_user" type="text" placeholder="测试用户名（默认 root）">
+        <input id="lmj_db_pass" type="password" placeholder="测试密码（可留空）">
+      </div>
+      <div class="lmj_db_btns">
+        <button id="lmj_db_ping" class="lmj_db_ping">重新检测</button>
+        <button id="lmj_db_re" class="lmj_db_re">返回首页</button>
+      </div>
+    </section>
+  </main>
+  <nav id="lmj_tabbar" class="lmj_tabbar"></nav>
+  <script src="js/common.js"></script>
+  <script src="js/database.js"></script>
+</body>
+</html>

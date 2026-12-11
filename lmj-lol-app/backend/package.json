@@ -1,0 +1,20 @@
+{
+  "name": "lmj-lol-app-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "掌上英雄联盟 1:1 复刻三级项目 Express + MySQL 后端",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "mysql2": "^3.15.3"
+  }
+}

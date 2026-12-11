@@ -1,0 +1,504 @@
+/*
+  作者：梁铭巨
+  学号：24002120401
+  时间：2026-12-11
+  大模型：GLM-5.3-Flash
+  功能：掌上英雄联盟 1:1 复刻 — 全站共用样式（主题变量 / 顶栏 / 底部导航 / 通用组件 / 动画）
+*/
+
+@font-face {
+  font-family: 'lmj_icon';
+  src: url('../fonts/lmj-icon.ttf') format('truetype');
+  font-display: block;
+}
+
+:root {
+  --lmj-bg: #0b0e11;
+  --lmj-bg-2: #10141a;
+  --lmj-card: #171c21;
+  --lmj-card-2: #1d232a;
+  --lmj-line: #242b33;
+  --lmj-text: #f0f3f5;
+  --lmj-text-2: #8b939b;
+  --lmj-text-3: #5c646c;
+  --lmj-accent: #2ee6c8;
+  --lmj-accent-2: #1bc9ad;
+  --lmj-red: #ff5148;
+  --lmj-gold: #d9b06c;
+  --lmj-blue: #4d8dff;
+  --lmj-radius: 12px;
+  --lmj-topbar-h: 46px;
+  --lmj-tabbar-h: 54px;
+  --lmj-maxw: 480px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { font-size: 16px; }
+
+body {
+  background: var(--lmj-bg);
+  color: var(--lmj-text);
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  max-width: var(--lmj-maxw);
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: calc(var(--lmj-tabbar-h) + 12px);
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+button { font-family: inherit; border: none; background: none; color: inherit; cursor: pointer; }
+input, textarea, select { font-family: inherit; font-size: 1rem; outline: none; }
+
+.lmj_icon { font-family: 'lmj_icon'; font-style: normal; font-weight: normal; line-height: 1; }
+
+/* ---------- 顶部导航栏 ---------- */
+.lmj_topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: var(--lmj-topbar-h);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 10px;
+  background: linear-gradient(180deg, rgba(11, 14, 17, .96), rgba(11, 14, 17, .88));
+  backdrop-filter: blur(8px);
+}
+
+.lmj_topbar_logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #3a424b;
+  flex-shrink: 0;
+}
+
+.lmj_topbar_switch {
+  font-size: .8rem;
+  color: var(--lmj-text-3);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.lmj_topbar_tabs {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  min-width: 0;
+}
+
+.lmj_topbar_tab {
+  font-size: 1.02rem;
+  color: var(--lmj-text-2);
+  position: relative;
+  padding: 6px 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lmj_topbar_tab.is_active {
+  color: #fff;
+  font-weight: 600;
+}
+
+.lmj_topbar_tab.is_active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 18px;
+  height: 3px;
+  border-radius: 3px;
+  transform: translateX(-50%);
+  background: var(--lmj-accent);
+  box-shadow: 0 0 6px rgba(46, 230, 200, .7);
+}
+
+.lmj_topbar_badge {
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--lmj-red);
+  color: #fff;
+  font-size: .6rem;
+  font-weight: 600;
+  line-height: 15px;
+  text-align: center;
+  transform: translateY(-7px);
+}
+
+.lmj_ai_search {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 14px;
+  border: 1px solid rgba(46, 230, 200, .55);
+  color: var(--lmj-accent);
+  font-size: .74rem;
+  flex-shrink: 0;
+  background: rgba(46, 230, 200, .08);
+  transition: transform .2s ease, background .2s ease;
+}
+
+.lmj_ai_search:active { transform: scale(.94); background: rgba(46, 230, 200, .18); }
+
+.lmj_ai_search .lmj_ai_avatar {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 角色条顶栏（我的板块 / 商城） */
+.lmj_rolebar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: var(--lmj-topbar-h);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: rgba(12, 15, 18, .92);
+  backdrop-filter: blur(8px);
+}
+
+.lmj_rolebar_server {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .78rem;
+  color: var(--lmj-text-2);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.lmj_rolebar_server strong {
+  color: var(--lmj-text);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lmj_rolebar_icons {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--lmj-text-2);
+  font-size: 1.05rem;
+}
+
+/* ---------- 底部导航栏 ---------- */
+.lmj_tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--lmj-maxw);
+  height: var(--lmj-tabbar-h);
+  z-index: 80;
+  display: flex;
+  align-items: stretch;
+  background: rgba(14, 17, 21, .96);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--lmj-line);
+  padding: 0 8px calc(env(safe-area-inset-bottom, 0) * .4);
+}
+
+.lmj_tabbar a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--lmj-text-3);
+  font-size: .62rem;
+  position: relative;
+}
+
+.lmj_tabbar a .lmj_icon { font-size: 1.35rem; }
+
+.lmj_tabbar a svg { width: 22px; height: 22px; fill: currentColor; }
+
+.lmj_tabbar a.is_active { color: var(--lmj-accent); }
+
+.lmj_tabbar_badge {
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 6px);
+  min-width: 15px;
+  height: 14px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--lmj-red);
+  color: #fff;
+  font-size: .58rem;
+  line-height: 14px;
+  font-weight: 600;
+}
+
+.lmj_tabbar_center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lmj_tabbar_center i {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #20262d;
+  color: #9aa3ab;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-8px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .4);
+  transition: transform .2s ease;
+}
+
+.lmj_tabbar_center:active i { transform: translateY(-8px) scale(.92); }
+
+/* ---------- 通用胶囊 chips ---------- */
+.lmj_chips {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.lmj_chips::-webkit-scrollbar { display: none; }
+
+.lmj_chip {
+  flex-shrink: 0;
+  padding: 5px 13px;
+  border-radius: 16px;
+  background: var(--lmj-card);
+  color: var(--lmj-text-2);
+  font-size: .78rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: background .2s ease, color .2s ease;
+}
+
+.lmj_chip.is_active {
+  background: #2a3138;
+  color: #fff;
+  font-weight: 600;
+}
+
+.lmj_chip .lmj_dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--lmj-red);
+}
+
+/* ---------- 赛程比分卡 ---------- */
+.lmj_matches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px 12px 2px;
+}
+
+.lmj_match_card {
+  background: var(--lmj-card);
+  border-radius: var(--lmj-radius);
+  overflow: hidden;
+  animation: lmj_fade_up .45s ease both;
+}
+
+.lmj_match_head {
+  background: #232a31;
+  color: var(--lmj-text-2);
+  font-size: .68rem;
+  text-align: center;
+  padding: 5px 0;
+  letter-spacing: .5px;
+}
+
+.lmj_match_body {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 10px 8px 6px;
+  gap: 4px;
+}
+
+.lmj_match_team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lmj_match_team img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.lmj_match_team span {
+  font-size: .72rem;
+  color: var(--lmj-text);
+  max-width: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lmj_match_score {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--lmj-text);
+  letter-spacing: 3px;
+}
+
+.lmj_match_score .lmj_win { color: var(--lmj-accent); }
+
+.lmj_match_foot {
+  text-align: center;
+  padding-bottom: 8px;
+}
+
+.lmj_match_status {
+  display: inline-block;
+  font-size: .64rem;
+  color: var(--lmj-text-2);
+  border: 1px solid #333b43;
+  border-radius: 10px;
+  padding: 2px 10px;
+}
+
+.lmj_match_status.is_live {
+  color: var(--lmj-accent);
+  border-color: rgba(46, 230, 200, .5);
+}
+
+/* ---------- 内容卡片 ---------- */
+.lmj_card {
+  background: var(--lmj-card);
+  border-radius: var(--lmj-radius);
+  overflow: hidden;
+}
+
+.lmj_section_title {
+  font-size: .95rem;
+  font-weight: 600;
+  padding: 14px 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- 空状态 / 加载 / 错误 ---------- */
+.lmj_empty {
+  text-align: center;
+  color: var(--lmj-text-3);
+  padding: 46px 0 30px;
+}
+
+.lmj_empty img {
+  width: 110px;
+  margin: 0 auto 12px;
+  opacity: .9;
+}
+
+.lmj_loading {
+  text-align: center;
+  color: var(--lmj-text-3);
+  font-size: .8rem;
+  padding: 30px 0;
+}
+
+.lmj_loading::after {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 8px;
+  border: 2px solid #2a323a;
+  border-top-color: var(--lmj-accent);
+  border-radius: 50%;
+  vertical-align: -2px;
+  animation: lmj_spin .8s linear infinite;
+}
+
+.lmj_error_tip {
+  margin: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 81, 72, .1);
+  border: 1px solid rgba(255, 81, 72, .35);
+  color: #ff8a84;
+  font-size: .8rem;
+}
+
+/* ---------- 轻提示 ---------- */
+.lmj_toast {
+  position: fixed;
+  left: 50%;
+  bottom: 90px;
+  transform: translateX(-50%) translateY(10px);
+  background: rgba(28, 33, 39, .95);
+  border: 1px solid #333b43;
+  color: var(--lmj-text);
+  font-size: .8rem;
+  padding: 9px 18px;
+  border-radius: 20px;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  max-width: 80vw;
+}
+
+.lmj_toast.is_show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- 通用动画 ---------- */
+@keyframes lmj_fade_up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lmj_spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes lmj_pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+
+.lmj_fade_up { animation: lmj_fade_up .45s ease both; }
+
+@media (max-width: 360px) {
+  .lmj_topbar_tabs { gap: 14px; }
+  .lmj_topbar_tab { font-size: .92rem; }
+  .lmj_matches { gap: 8px; }
+}

@@ -1,0 +1,48 @@
+<!--
+  作者：梁铭巨
+  学号：24002120401
+  时间：2026-12-11
+  大模型：GLM-5.3-Flash
+  功能名称：我的页（能力） — 掌上英雄联盟 1:1 复刻
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>能力 - 掌上英雄联盟复刻</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="lmj_rolebar" class="lmj_rolebar"></header>
+  <nav id="lmj_profile_tabs" class="lmj_profile_tabs"></nav>
+  <main>
+    <nav id="lmj_mode_chips" class="lmj_chips"></nav>
+    <section class="lmj_ability_wrap">
+      <h3>能力评价 <span class="lmj_icon" style="font-size:.8rem;color:var(--lmj-text-3);">&#xe60e;</span></h3>
+      <div class="lmj_ability_main">
+        <nav id="lmj_pos_nav" class="lmj_pos_nav"></nav>
+        <div class="lmj_radar_box">
+          <canvas id="lmj_radar" width="360" height="340"></canvas>
+          <div class="lmj_radar_legend">
+            <span><i style="background:#ff5148;"></i>我的</span>
+            <span><i style="background:#c9d4dd;"></i>全服</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="lmj_ability_wrap">
+      <h3 style="justify-content:space-between;">常用英雄
+        <span style="font-size:.7rem;color:var(--lmj-text-3);font-weight:400;">查看更多 <i class="lmj_icon" style="font-size:.66rem;">&#xe608;</i></span>
+      </h3>
+      <div id="lmj_hero_rings" class="lmj_hero_rings"></div>
+    </section>
+    <div style="height:14px;"></div>
+  </main>
+  <nav id="lmj_tabbar" class="lmj_tabbar"></nav>
+  <script src="js/common.js"></script>
+  <script src="js/ability.js"></script>
+</body>
+</html>

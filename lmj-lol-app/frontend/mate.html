@@ -1,0 +1,41 @@
+<!--
+  作者：梁铭巨
+  学号：24002120401
+  时间：2026-12-11
+  大模型：GLM-5.3-Flash
+  功能名称：搭子页 — 掌上英雄联盟 1:1 复刻
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>搭子 - 掌上英雄联盟复刻</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="lmj_topbar" class="lmj_topbar"></header>
+  <main>
+    <nav class="lmj_chips" style="padding-top:8px;">
+      <a class="lmj_chip is_active" href="javascript:;">交友</a>
+      <a class="lmj_chip" href="javascript:;">大厅</a>
+    </nav>
+    <section id="lmj_mate_banner"></section>
+    <section id="lmj_mate_role"></section>
+    <p class="lmj_mate_question">你想要找到什么样的队友？</p>
+    <div id="lmj_mate_options" class="lmj_mate_options"></div>
+    <label id="lmj_mate_agree" class="lmj_mate_agree">
+      <span class="lmj_radio"></span>
+      <span>我同意授权用户资料、社区行为、游戏战绩生成个人名片</span>
+    </label>
+    <button id="lmj_mate_submit" class="lmj_mate_submit" disabled>请查收你的专属游戏搭子</button>
+    <div id="lmj_mate_result" class="lmj_mate_result"></div>
+    <div style="height:14px;"></div>
+  </main>
+  <nav id="lmj_tabbar" class="lmj_tabbar"></nav>
+  <script src="js/common.js"></script>
+  <script src="js/mate.js"></script>
+</body>
+</html>

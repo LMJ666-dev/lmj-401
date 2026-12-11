@@ -1,0 +1,53 @@
+<!--
+  作者：梁铭巨
+  学号：24002120401
+  时间：2026-12-11
+  大模型：GLM-5.3-Flash
+  功能名称：注册页 — 正则校验与图形验证码（掌上英雄联盟 1:1 复刻）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>注册 - 掌上英雄联盟复刻</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="lmj_auth_page">
+    <a id="lmj_homeLink" href="index.html" title="返回首页"><img class="lmj_auth_logo" src="images/logo.png" alt="LOL"></a>
+    <h1 class="lmj_auth_title">创建账号</h1>
+    <p class="lmj_auth_sub">加入掌上英雄联盟，与好友并肩作战</p>
+    <form id="lmj_reg_form" class="lmj_auth_form">
+      <label class="lmj_auth_field">
+        <i class="lmj_icon">&#xe603;</i>
+        <input id="lmj_reg_username" type="text" placeholder="用户名（2-30位）" maxlength="30" autocomplete="username">
+      </label>
+      <label class="lmj_auth_field">
+        <i class="lmj_icon">&#xe602;</i>
+        <input id="lmj_reg_email" type="text" placeholder="邮箱" maxlength="120" autocomplete="email">
+      </label>
+      <label class="lmj_auth_field">
+        <i class="lmj_icon">&#xe60b;</i>
+        <input id="lmj_reg_password" type="password" placeholder="密码（至少6位，含字母和数字）" maxlength="40" autocomplete="new-password">
+      </label>
+      <label class="lmj_auth_field">
+        <i class="lmj_icon">&#xe60b;</i>
+        <input id="lmj_reg_password2" type="password" placeholder="确认密码" maxlength="40" autocomplete="new-password">
+      </label>
+      <label class="lmj_auth_field">
+        <i class="lmj_icon">&#xe602;</i>
+        <input id="lmj_reg_captcha" type="text" placeholder="图形验证码" maxlength="4" autocomplete="off">
+        <span id="lmj_captcha_slot"></span>
+      </label>
+      <p id="lmj_reg_error" class="lmj_auth_error"></p>
+      <button id="lmj_reg_submit" class="lmj_auth_submit" type="submit">注 册</button>
+    </form>
+    <p class="lmj_auth_switch">已有账号？<a href="login.html">直接登录</a></p>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

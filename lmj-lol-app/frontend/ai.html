@@ -1,0 +1,52 @@
+<!--
+  作者：梁铭巨
+  学号：24002120401
+  时间：2026-12-11
+  大模型：GLM-5.3-Flash
+  功能名称：AI 助手页 — 服务端大模型调用与本地兜底（掌上英雄联盟 1:1 复刻）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AI助手 - 掌上英雄联盟复刻</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    .lmj_chat_body { padding: 12px; display: flex; flex-direction: column; gap: 12px; min-height: calc(100vh - 120px); }
+    .lmj_chat_bubble { max-width: 86%; padding: 10px 13px; border-radius: 14px; font-size: .82rem; line-height: 1.65; animation: lmj_fade_up .35s ease both; white-space: pre-line; }
+    .lmj_chat_bubble.is_ai { background: var(--lmj-card); border: 1px solid #232a31; border-top-left-radius: 4px; align-self: flex-start; }
+    .lmj_chat_bubble.is_me { background: linear-gradient(135deg, rgba(46,230,200,.85), rgba(27,201,173,.85)); color: #0d1f1b; border-top-right-radius: 4px; align-self: flex-end; font-weight: 600; }
+    .lmj_chat_bubble .lmj_ai_tag { display: inline-block; font-size: .6rem; color: var(--lmj-accent); border: 1px solid rgba(46,230,200,.5); border-radius: 6px; padding: 0 5px; margin-bottom: 6px; }
+    .lmj_chat_bar { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: var(--lmj-maxw); background: rgba(13,17,21,.97); border-top: 1px solid var(--lmj-line); display: flex; gap: 8px; padding: 10px 12px calc(env(safe-area-inset-bottom,0) + 10px); z-index: 80; }
+    .lmj_chat_bar input { flex: 1; background: var(--lmj-card); border: 1px solid #2a323a; border-radius: 20px; color: var(--lmj-text); padding: 10px 16px; font-size: .85rem; min-width: 0; }
+    .lmj_chat_bar button { flex-shrink: 0; width: 76px; border-radius: 20px; background: linear-gradient(90deg, var(--lmj-accent-2), var(--lmj-accent)); color: #0d1f1b; font-weight: 700; font-size: .82rem; }
+    .lmj_chat_bar button:disabled { opacity: .55; }
+    .lmj_chat_quick { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 12px 4px; }
+    .lmj_chat_quick button { font-size: .72rem; color: var(--lmj-text-2); border: 1px solid #2a323a; border-radius: 14px; padding: 6px 12px; }
+  </style>
+</head>
+<body>
+  <header id="lmj_topbar" class="lmj_topbar"></header>
+  <main>
+    <p class="lmj_search_hot">问 AI：版本理解 · 英雄攻略 · 出装思路 · 赛事分析（密钥保存在服务端，不暴露给前端）</p>
+    <div class="lmj_chat_quick">
+      <button data-q="当前版本打野该怎么玩？">版本打野思路</button>
+      <button data-q="阿狸中路对线技巧">阿狸对线技巧</button>
+      <button data-q="德玛西亚杯看点">赛事看点</button>
+      <button data-q="金克丝团战怎么站位">金克丝团战</button>
+    </div>
+    <div id="lmj_chat_body" class="lmj_chat_body">
+      <div class="lmj_chat_bubble is_ai">你好，我是掌小盟 AI 助手 ⚡ 可以问我版本、英雄、出装和赛事相关问题。发送任意问题即可开始。</div>
+    </div>
+  </main>
+  <div class="lmj_chat_bar">
+    <input id="lmj_chat_input" type="text" placeholder="输入你的问题…" maxlength="200">
+    <button id="lmj_chat_send">发送</button>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/ai.js"></script>
+</body>
+</html>

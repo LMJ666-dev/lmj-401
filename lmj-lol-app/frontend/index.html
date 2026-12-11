@@ -1,0 +1,34 @@
+<!--
+  作者：梁铭巨
+  学号：24002120401
+  时间：2026-12-11
+  大模型：GLM-5.3-Flash
+  功能名称：发现页（首页）— 掌上英雄联盟 1:1 复刻
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>发现 - 掌上英雄联盟复刻</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <canvas id="lmj_particles" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></canvas>
+  <header id="lmj_topbar" class="lmj_topbar"></header>
+  <main style="position:relative;z-index:1;">
+    <nav id="lmj_discover_chips" class="lmj_chips"></nav>
+    <section id="lmj_banner" class="lmj_banner">
+      <div id="lmj_banner_track" class="lmj_banner_track"></div>
+      <div id="lmj_banner_dots" class="lmj_banner_dots"></div>
+    </section>
+    <section id="lmj_matches" class="lmj_matches"></section>
+    <section id="lmj_feed" class="lmj_feed"></section>
+  </main>
+  <nav id="lmj_tabbar" class="lmj_tabbar"></nav>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

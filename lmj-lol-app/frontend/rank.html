@@ -1,0 +1,41 @@
+<!--
+  作者：梁铭巨
+  学号：24002120401
+  时间：2026-12-11
+  大模型：GLM-5.3-Flash
+  功能名称：国服榜页 — 掌上英雄联盟 1:1 复刻
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>国服榜 - 掌上英雄联盟复刻</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="lmj_topbar" class="lmj_topbar"></header>
+  <main>
+    <nav id="lmj_rank_chips" class="lmj_chips"></nav>
+    <section id="lmj_version_strip" class="lmj_version_strip"></section>
+    <nav id="lmj_rank_tabs" class="lmj_rank_tabs"></nav>
+    <div class="lmj_rank_search">
+      <label class="lmj_rank_search_box">
+        <i class="lmj_icon">&#xe602;</i>
+        <input id="lmj_rune_search" type="search" placeholder="搜索符文名称" autocomplete="off">
+      </label>
+      <button id="lmj_rune_ai" class="lmj_rank_ai_btn"><i class="lmj_icon">&#xe605;</i>AI推荐</button>
+    </div>
+    <div class="lmj_rank_wrap">
+      <nav id="lmj_tier_nav" class="lmj_tier_nav"></nav>
+      <section id="lmj_rank_list" class="lmj_rank_list"></section>
+    </div>
+    <div style="height:14px;"></div>
+  </main>
+  <nav id="lmj_tabbar" class="lmj_tabbar"></nav>
+  <script src="js/common.js"></script>
+  <script src="js/rank.js"></script>
+</body>
+</html>

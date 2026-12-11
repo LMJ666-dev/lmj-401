@@ -1,0 +1,35 @@
+<!--
+  作者：梁铭巨
+  学号：24002120401
+  时间：2026-12-11
+  大模型：GLM-5.3-Flash
+  功能名称：搜索页 — 掌上英雄联盟 1:1 复刻
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>搜索 - 掌上英雄联盟复刻</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="lmj_topbar" class="lmj_topbar"></header>
+  <main>
+    <div class="lmj_search_bar">
+      <label class="lmj_search_box">
+        <i class="lmj_icon" style="color:var(--lmj-text-3);">&#xe602;</i>
+        <input id="lmj_search_input" type="search" placeholder="搜索攻略、资讯、英雄" autocomplete="off">
+      </label>
+      <button id="lmj_search_btn" class="lmj_rank_ai_btn" style="padding:9px 16px;">搜索</button>
+    </div>
+    <p class="lmj_search_hot"><b>热门搜索：</b>16.24版本更新 · 海克斯大乱斗符文 · 阿狸中路攻略 · 德玛西亚杯 · 打野路线</p>
+    <section id="lmj_search_results" class="lmj_search_results"></section>
+  </main>
+  <nav id="lmj_tabbar" class="lmj_tabbar"></nav>
+  <script src="js/common.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

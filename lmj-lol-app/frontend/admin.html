@@ -1,0 +1,58 @@
+<!--
+  作者：梁铭巨
+  学号：24002120401
+  时间：2026-12-11
+  大模型：GLM-5.3-Flash
+  功能名称：后台管理页 — 三实体CRUD/搜索/分页/真实数据图表（掌上英雄联盟 1:1 复刻）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>后台管理 - 掌上英雄联盟复刻</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="lmj_admin_body">
+  <header id="lmj_rolebar" class="lmj_rolebar"></header>
+  <main>
+    <div class="lmj_admin_head">
+      <i class="lmj_icon" style="color:var(--lmj-accent);font-size:1.2rem;">&#xe60e;</i>
+      <h1>数据总览</h1>
+      <a class="lmj_admin_exit" id="lmj_admin_exit" href="index.html">退出后台</a>
+    </div>
+    <section id="lmj_stat_cards" class="lmj_stat_cards"></section>
+    <section class="lmj_charts">
+      <div class="lmj_chart_card">
+        <h3>分类文章数（柱状图）</h3>
+        <canvas id="lmj_chart_bar" width="360" height="300"></canvas>
+      </div>
+      <div class="lmj_chart_card">
+        <h3>近7日发文趋势（折线图）</h3>
+        <canvas id="lmj_chart_line" width="360" height="300"></canvas>
+      </div>
+    </section>
+    <nav id="lmj_admin_tabs" class="lmj_admin_tabs"></nav>
+    <div class="lmj_admin_tools">
+      <input id="lmj_admin_search" type="search" placeholder="搜索当前列表…" autocomplete="off">
+      <button id="lmj_admin_add" class="lmj_btn_add">＋ 新增</button>
+    </div>
+    <section id="lmj_admin_list" class="lmj_admin_table"></section>
+    <div id="lmj_admin_pagebar" class="lmj_admin_pagebar"></div>
+  </main>
+  <div id="lmj_modal_mask" class="lmj_modal_mask">
+    <div class="lmj_modal">
+      <h3 id="lmj_modal_title">新增</h3>
+      <div id="lmj_modal_fields"></div>
+      <div class="lmj_modal_btns">
+        <button class="lmj_cancel" id="lmj_modal_cancel">取消</button>
+        <button class="lmj_confirm" id="lmj_modal_save">保存</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
