@@ -60,7 +60,7 @@ function lmj_adminGuard() {
   if (!lmj_user) {
     lmj_toast('请先登录管理员账号');
     setTimeout(() => {
-      location.href = 'login.html';
+      location.href = 'login.html?role=admin';
     }, 900);
     return false;
   }
@@ -392,8 +392,15 @@ function lmj_initAdminPage() {
   if (!lmj_adminGuard()) {
     return;
   }
+  const lmj_exit = document.getElementById('lmj_admin_exit');
+  if (lmj_exit) {
+    lmj_exit.addEventListener('click', (lmj_e) => {
+      lmj_e.preventDefault();
+      lmj_logout(true);
+      location.href = 'login.html?role=admin';
+    });
+  }
   lmj_renderRolebar('<i class="lmj_icon">&#xe605;</i>');
-  lmj_renderTabbar('profile');
   lmj_renderAdminTabs();
   lmj_bindAdminEvents();
   lmj_loadAdminStats();
