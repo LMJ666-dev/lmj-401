@@ -264,3 +264,10 @@
 - **模型**: DeepSeek-V4.1-Flash
 - **提示词**: 登陆前不要有头像，登陆后头像，用户名梁铭巨
 - **执行结果**: 用户上传头像图复制为 frontend/images/lmj_avatar_liangmingju.jpg；common.js 的 lmj_renderProfileHead 改为未登录渲染空占位（无 img、无头像图），登录后渲染该头像并把昵称固定显示「梁铭巨」；pages.css 增加 .lmj_profile_avatar.is_empty 占位样式；静态资源版本升至 v=20261213。实测未登录无 img 标签、昵称为「点击登录」，登录 player01 后头像加载成功且昵称为「梁铭巨」。
+
+---
+
+- **时间**: 2026-12-11
+- **模型**: DeepSeek-V4.1-Flash
+- **提示词**: 账号密码做简单点呗（选择：只把账号密码改简单）
+- **执行结果**: seed-data.js 中管理员改为 admin / 123456，新增普通用户 lmj / 123456（头像 lmj_avatar_liangmingju.jpg），player01 保留；重新计算 PBKDF2 盐与哈希；登录页提示与 README 演示账号表同步更新；DROP DATABASE 后重启后端重建种子。实测 lmj 登录返回 role=user、admin 登录返回 role=admin，均 code=0。
