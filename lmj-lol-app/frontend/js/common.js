@@ -143,7 +143,7 @@ function lmj_renderTabbar(lmj_active) {
     <a data-nav="friends" href="message.html" class="${lmj_active === 'friends' ? 'is_active' : ''}">
       <i class="lmj_icon">&#xe607;</i><span>好友</span><b class="lmj_tabbar_badge">99+</b>
     </a>
-    <span class="lmj_tabbar_center"><i class="lmj_icon">&#xe60a;</i></span>
+    <button type="button" class="lmj_tabbar_center" aria-label="发布"><i class="lmj_icon">&#xe60a;</i></button>
     <a data-nav="shop" href="shop.html" class="${lmj_active === 'shop' ? 'is_active' : ''}">
       ${lmj_bag_icon}<span>商城</span>
     </a>
@@ -151,9 +151,7 @@ function lmj_renderTabbar(lmj_active) {
       <i class="lmj_icon">&#xe603;</i><span>我的</span>
     </a>
   `;
-  lmj_bar.querySelector('.lmj_tabbar_center').addEventListener('click', () => {
-    lmj_toast('发帖、晒时刻功能开发中，敬请期待');
-  });
+  lmj_bar.querySelector('.lmj_tabbar_center').addEventListener('click', lmj_openPublish);
 }
 
 // 函数功能：注入我的板块角色条顶栏（服务器 + 角色名）
@@ -228,6 +226,92 @@ function lmj_renderProfileHead(lmj_targetId = 'lmj_profile_head') {
 // 函数功能：格式化千位以上数字为逗号分隔
 function lmj_formatNumber(lmj_value) {
   return Number(lmj_value || 0).toLocaleString('en-US');
+}
+
+// 函数功能：注入发帖功能弹层结构（发视频 / 发帖子 / 发组队 / 云顶阵容 / 铲铲阵容 / 发评分）
+function lmj_buildPublishPanel() {
+  if (document.getElementById('lmj_publish')) {
+    return;
+  }
+  const lmj_icons = {
+    video: '<svg viewBox="0 0 48 48" fill="none" stroke="#0f3b34" stroke-width="2.6" stroke-linejoin="round"><rect x="8" y="14" width="22" height="20" rx="4"/><path d="M30 21.5l9-5.5v16l-9-5.5z"/></svg>',
+    post: '<svg viewBox="0 0 48 48" fill="none" stroke="#5a3d05" stroke-width="2.6"><rect x="10" y="10" width="28" height="28" rx="4"/><path d="M10 18h28M10 30h28M18 10v28M30 10v28"/></svg>',
+    team: '<svg viewBox="0 0 48 48" fill="none" stroke="#4d8dff" stroke-width="3.4" stroke-linecap="round"><path d="M14 12l20 24M34 12L14 36"/></svg>',
+    tft: '<svg viewBox="0 0 48 48" fill="none" stroke="#9b6bff" stroke-width="3.2" stroke-linecap="round"><path d="M12 12h24M24 12v26M16 38h16"/></svg>',
+    shovel: '<svg viewBox="0 0 48 48" fill="none"><path d="M27 8l4 22" stroke="#f08a3c" stroke-width="3.4" stroke-linecap="round"/><path d="M20 30h12l-6 13z" fill="#f08a3c"/></svg>',
+    rate: '<svg viewBox="0 0 48 48" fill="#2ee6c8"><path d="M24 7l5.2 11.4L42 20l-9.2 8.7L35 41l-11-5.9L13 41l2.2-12.3L6 20l12.8-1.6z"/></svg>'
+  };
+  const lmj_rows = [
+    { key: 'team', action: '发组队', desc: '开黑队友火速集结' },
+    { key: 'tft', action: '云顶阵容', desc: '分享你的独家阵容' },
+    { key: 'shovel', action: '铲铲阵容', desc: '分享你的独家阵容' },
+    { key: 'rate', action: '发评分', desc: '趣评一切 亮出态度' }
+  ];
+  document.body.insertAdjacentHTML('beforeend', `
+    <div id="lmj_publish" class="lmj_publish">
+      <div class="lmj_publish_sheet">
+        <div class="lmj_publish_top">
+          <button type="button" class="lmj_publish_card is_video" data-lmj-publish="发视频" aria-label="发视频">
+            <span class="lmj_publish_card_txt"><strong>发视频</strong><em>发个视频 记录精彩</em></span>
+            <span class="lmj_publish_card_icon">${lmj_icons.video}</span>
+          </button>
+          <button type="button" class="lmj_publish_card is_post" data-lmj-publish="发帖子" aria-label="发帖子">
+            <span class="lmj_publish_card_txt"><strong>发帖子</strong><em>轻松发帖 交流无限</em></span>
+            <span class="lmj_publish_card_icon">${lmj_icons.post}</span>
+          </button>
+        </div>
+        <ul class="lmj_publish_list">
+          ${lmj_rows.map((lmj_r) => `
+            <li>
+              <button type="button" data-lmj-publish="${lmj_r.action}" aria-label="${lmj_r.action}">
+                <span><strong>${lmj_r.action}</strong><em>${lmj_r.desc}</em></span>
+                <span class="lmj_publish_list_icon">${lmj_icons[lmj_r.key]}</span>
+              </button>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+      <button type="button" class="lmj_publish_close" data-lmj-publish="关闭">&#10005;</button>
+    </div>
+  `);
+}
+
+// 函数功能：绑定发帖弹层的点击与键盘交互（遮罩关闭 / 选择发布类型 / Esc 关闭）
+function lmj_bindPublishPanel() {
+  const lmj_panel = document.getElementById('lmj_publish');
+  if (!lmj_panel || lmj_panel.dataset.lmj_bound) {
+    return;
+  }
+  lmj_panel.dataset.lmj_bound = '1';
+  lmj_panel.addEventListener('click', (lmj_e) => {
+    const lmj_btn = lmj_e.target.closest('[data-lmj-publish]');
+    if (!lmj_btn || lmj_btn.dataset.lmjPublish === '关闭') {
+      lmj_closePublish();
+      return;
+    }
+    lmj_closePublish();
+    lmj_toast('已选择「' + lmj_btn.dataset.lmjPublish + '」');
+  });
+  document.addEventListener('keydown', (lmj_e) => {
+    if (lmj_e.key === 'Escape') {
+      lmj_closePublish();
+    }
+  });
+}
+
+// 函数功能：打开发帖功能弹层
+function lmj_openPublish() {
+  lmj_buildPublishPanel();
+  lmj_bindPublishPanel();
+  document.getElementById('lmj_publish').classList.add('is_open');
+}
+
+// 函数功能：关闭发帖功能弹层
+function lmj_closePublish() {
+  const lmj_panel = document.getElementById('lmj_publish');
+  if (lmj_panel) {
+    lmj_panel.classList.remove('is_open');
+  }
 }
 
 // 函数功能：页面加载完成后统一绑定图片兜底

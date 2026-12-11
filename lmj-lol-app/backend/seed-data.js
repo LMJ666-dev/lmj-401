@@ -82,7 +82,7 @@ const lmj_favorites = [
 
 // 发现页顶部轮播：标题、副标题、按钮文字、背景图、跳转链接、排序
 const lmj_banners = [
-  [1, '璀璨臻彩召唤', '12元即有机会解锁自选臻彩皮肤', '立即参与', 'images/lmj_banner_purple.jpg', 'detail.html?id=1', 1],
+  [1, 'BLG夺冠庆典开启', '2026全球总决赛', '前往参与', 'images/lmj_banner_blg.jpg', 'detail.html?id=1', 1],
   [2, 'K/DA 水晶典藏', '至臻系列皮肤限时返场', '立即参与', 'images/banner-2.jpg', 'shop.html', 2],
   [3, '神话商店轮换', '神话精萃兑换稀有皮肤', '了解更多', 'images/lmj_card_mythic.jpg', 'detail.html?id=2', 3],
   [4, '冬日狂欢庆典', '冰雪节限定皮肤抢先看', '立即查看', 'images/lmj_shop_frost.jpg', 'shop.html', 4],
