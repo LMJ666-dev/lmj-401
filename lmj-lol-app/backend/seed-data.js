@@ -18,7 +18,8 @@ const lmj_categories = [
 ];
 
 const lmj_users = [
-  [1, 'admin', '77e8af2d6803d905acf5ba1f10c6050e808720712f8790cc94da620b061ef169', '645cb5d81ca80758cfa9b3417bbbcc4b', 'admin@lmj.local', 'images/ahri.jpg', 'admin', '2026-11-01 10:00:00'],
+  [1, 'admin', '25457e8c430b2c41194479509e97c44de4daa2ee7230b8976cb4f42d2a4b3a55', '2f3b5c0077445d436f83a7bb9af2bfa6', 'admin@lmj.local', 'images/ahri.jpg', 'admin', '2026-11-01 10:00:00'],
+  [9, 'lmj', '40c802fb2951926f633b730c8a92841ab3338bae6339fa88d465fd300c3314b9', '1fd349f8dcc2194201c30fcc2955c602', 'lmj@lmj.local', 'images/lmj_avatar_liangmingju.jpg', 'user', '2026-12-11 10:00:00'],
   [2, 'player01', '13b61b38778169a6c40a0d81764f2832bd2d7643cfb38ac2f70e59e4caa97957', '3d7b6ec50fd318f701c5acdf3571eedc', 'player01@lmj.local', 'images/akali.jpg', 'user', '2026-11-02 10:00:00'],
   [3, 'player02', 'e0587155e10238d4d169e23de5b4159e9fc1c51507a479d97a0e10d75fa8d549', '7a84144e493adb646da37d4feb0a011c', 'player02@lmj.local', 'images/yasuo.jpg', 'user', '2026-11-03 10:00:00'],
   [4, 'player03', '2fab565c52d0f4cb1d26b829e7fbb98737cef2f89ad6c52704841fa57ba4a525', '0a7986ea03c59dbf14fcb61fa23ea701', 'player03@lmj.local', 'images/jinx.jpg', 'user', '2026-11-04 10:00:00'],
