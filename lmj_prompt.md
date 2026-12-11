@@ -250,3 +250,10 @@
 - **模型**: DeepSeek-V4.1-Flash
 - **提示词**: 好的，提交到 GitHub（在完成 Trae 部署后）
 - **执行结果**: 通过 trae-deploy 将 lmj-lol-app/frontend 以 function-web 方式部署（113 个文件、8.2MB，所有人可见），线上地址 https://37p1ao0mmd11mj4q2c8.traesite.cn ，部署 ID dep_6b1b7964e43883a07ea587f7，状态成功；README 增加「在线演示」章节记录 Trae 部署与 GitHub Pages 两个入口，并提交推送。
+
+---
+
+- **时间**: 2026-12-11
+- **模型**: DeepSeek-V4.1-Flash
+- **提示词**: 没有用户登录注册页面，和后端管理页面，用户登录页面需要有用户登录和管理员登录，用户只能进入正常app页面，不能进入后端管理页面，管理员只能进入后端管理页面，不能进入app
+- **执行结果**: login.html 增加「用户登录 / 管理员登录」双 tab（带 ?role=admin 参数自动选中），按返回角色校验身份：用户 tab 用管理员账号、管理员 tab 用普通账号均拦截并提示；用户登录跳 index.html、管理员跳 admin.html。common.js 新增 lmj_guardAppRole，除登录/注册/后台/数据库页外，已登录管理员访问任意 App 页会被弹回 admin.html；「我的」页头部新增未登录「登录 / 注册」入口与已登录「退出登录」按钮。admin.html 退出后台改为清除会话并回到管理员登录页，同时移除后台页底部 App 导航。实测：未登录访问后台跳 login.html?role=admin、用户访问后台跳回首页、管理员访问首页跳回后台、错位登录拦截、退出登录清 token 均通过。
